@@ -1,12 +1,12 @@
 // Keeps the ad source (UTM parameters) of a visit so it can be sent with a lead,
 // even if the visitor browses other pages before filling in a form.
-export type UtmData = { utm_source: string; utm_medium: string; utm_campaign: string };
+export type UtmData = { utm_source: string; utm_medium: string; utm_campaign: string; utm_content: string };
 
 const STORAGE_KEY = "crown_utm";
-const KEYS: (keyof UtmData)[] = ["utm_source", "utm_medium", "utm_campaign"];
+const KEYS: (keyof UtmData)[] = ["utm_source", "utm_medium", "utm_campaign", "utm_content"];
 const MAX_AGE_MS = 30 * 24 * 60 * 60 * 1000; // 30 days
 
-const empty = (): UtmData => ({ utm_source: "", utm_medium: "", utm_campaign: "" });
+const empty = (): UtmData => ({ utm_source: "", utm_medium: "", utm_campaign: "", utm_content: "" });
 
 export function captureUtm() {
   if (typeof window === "undefined") return;

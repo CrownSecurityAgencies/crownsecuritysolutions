@@ -1,16 +1,31 @@
 import { NextRequest, NextResponse } from "next/server";
 import GoogleSheetsService from "@/lib/google-services/sheets";
 import { sendLeadEmail } from "@/lib/leads/notify";
-import { LEAD_CITIES, LEAD_GUARD_COUNTS, LEAD_SITE_TYPES, LEAD_TIMELINES } from "@/lib/leadConfig";
+import {
+  JOB_SEEKER_OPTION,
+  LEAD_CITIES,
+  LEAD_GUARD_COUNTS,
+  LEAD_SITE_TYPES,
+  LEAD_TIMELINES,
+  LEADS_HEADER,
+  LEADS_SHEET_ID,
+  LEADS_TAB,
+} from "@/lib/leadConfig";
 
-const SHEET_NAME = "Website_Leads";
-const HEADER = [
-  "Timestamp (IST)", "Name", "Company / Society", "Mobile", "Email", "City", "Site type",
-  "Guards needed", "When needed", "Service / page", "Page URL", "utm_source", "utm_medium", "utm_campaign",
-];
+const SITE_ORIGIN = "https://crownsecuritysolutions.com";
 
 const str = (value: unknown, max = 200) => (typeof value === "string" ? value.trim().slice(0, max) : "");
 const oneOf = (value: string, options: string[]) => (options.includes(value) ? value : "");
+
+// Page URL without query string, always on the public domain.
+function pageUrl(raw: string) {
+  try {
+    const url = new URL(raw, SITE_ORIGIN);
+    return `${SITE_ORIGIN}${url.pathname}`;
+  } catch {
+    return SITE_ORIGIN + "/";
+  }
+}
 
 export async function POST(request: NextRequest) {
   let input: Record<string, unknown>;
@@ -25,6 +40,11 @@ export async function POST(request: NextRequest) {
   // Bots fill the hidden "website" field; pretend success and drop the submission.
   if (str(input.website)) return NextResponse.json({ ok: true });
 
+  // Job seekers go to Careers; they never create a lead row.
+  if (str(input.siteType) === JOB_SEEKER_OPTION) {
+    return NextResponse.json({ error: "For job applications, please visit our Careers page.", careers: true }, { status: 400 });
+  }
+
   const lead = {
     name: str(input.name, 120),
     company: str(input.company, 160),
@@ -32,13 +52,14 @@ export async function POST(request: NextRequest) {
     email: str(input.email, 160),
     city: oneOf(str(input.city), LEAD_CITIES),
     siteType: oneOf(str(input.siteType), LEAD_SITE_TYPES),
-    guards: oneOf(str(input.guards), LEAD_GUARD_COUNTS),
+    guards: oneOf(str(input.guards), LEAD_GUARD_COUNTS), // optional: blank when not chosen
     timeline: oneOf(str(input.timeline), LEAD_TIMELINES),
     service: str(input.service, 160),
-    page: str(input.page, 300),
+    page: pageUrl(str(input.page, 300)),
     utm_source: str(input.utm_source, 120),
     utm_medium: str(input.utm_medium, 120),
     utm_campaign: str(input.utm_campaign, 160),
+    utm_content: str(input.utm_content, 160),
   };
 
   const digits = lead.mobile.replace(/\D/g, "");
@@ -54,21 +75,23 @@ export async function POST(request: NextRequest) {
 
   const timestamp = new Date().toLocaleString("en-IN", {
     timeZone: "Asia/Kolkata", year: "numeric", month: "2-digit", day: "2-digit",
-    hour: "2-digit", minute: "2-digit", second: "2-digit",
+    hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false,
   });
 
+  // Fills the columns up to utm_content; the team fills Lead owner → Notes by hand.
   // Written with valueInputOption RAW, so nothing is ever read as a formula.
   const row = [
-    timestamp, lead.name, lead.company, lead.mobile, lead.email, lead.city, lead.siteType,
-    lead.guards, lead.timeline, lead.service, lead.page, lead.utm_source, lead.utm_medium, lead.utm_campaign,
+    timestamp, "Website", lead.page, lead.service, lead.name, lead.company, lead.mobile, lead.email,
+    lead.city, lead.siteType, lead.guards, lead.timeline,
+    lead.utm_source, lead.utm_medium, lead.utm_campaign, lead.utm_content,
   ];
 
-  // 1. Google Sheet backup. The lead is only acknowledged once it is saved here.
+  // 1. Google Sheet. The lead is only acknowledged once it is saved here.
   try {
     const sheets = new GoogleSheetsService();
-    const config = { spreadsheetId: process.env.GOOGLE_CONTACT_SHEET_ID!, sheetName: SHEET_NAME };
+    const config = { spreadsheetId: process.env.LEADS_SHEET_ID || LEADS_SHEET_ID, sheetName: LEADS_TAB };
     await sheets.ensureSheetExists(config);
-    if ((await sheets.getNextRowNumber(config)) === 1) await sheets.appendRow(config, HEADER);
+    if ((await sheets.getNextRowNumber(config)) === 1) await sheets.appendRow(config, LEADS_HEADER);
     await sheets.appendRow(config, row);
   } catch (error) {
     console.error("Lead not saved to sheet:", error);
@@ -83,8 +106,9 @@ export async function POST(request: NextRequest) {
     await sendLeadEmail(`New website lead: ${lead.company} (${lead.city}, ${lead.siteType})`, [
       ["Name", lead.name], ["Company / Society", lead.company], ["Mobile", lead.mobile],
       ["Email", lead.email], ["City", lead.city], ["Site type", lead.siteType],
-      ["Guards needed", lead.guards], ["When needed", lead.timeline], ["Service / page", lead.service],
-      ["Page URL", lead.page], ["Source", [lead.utm_source, lead.utm_medium, lead.utm_campaign].filter(Boolean).join(" / ")],
+      ["Guards needed", lead.guards], ["Timeline", lead.timeline], ["Service", lead.service],
+      ["Page URL", lead.page],
+      ["Source", [lead.utm_source, lead.utm_medium, lead.utm_campaign, lead.utm_content].filter(Boolean).join(" / ")],
       ["Received (IST)", timestamp],
     ]);
   } catch (error) {

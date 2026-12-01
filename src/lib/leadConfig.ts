@@ -19,8 +19,21 @@ export const LEAD_SITE_TYPES = [
   "Residential society",
   "Other",
 ];
-export const LEAD_GUARD_COUNTS = ["1–5", "6–15", "16–50", "50+"];
+export const LEAD_GUARD_COUNTS = ["Not sure yet", "1–6", "7–15", "16–50", "50+"];
 export const LEAD_TIMELINES = ["Immediately", "1–3 months", "Just exploring"];
+
+// "Site type" option for job seekers: sends them to Careers and never creates a lead row.
+export const JOB_SEEKER_OPTION = "Applying for a job at Crown";
+
+// Google Sheet "Crown – Leads" (tab "Leads"). The website's service account needs Editor access.
+// LEADS_SHEET_ID in the server environment overrides this.
+export const LEADS_SHEET_ID = "1OH-YkaySJODCmEaf7Mq3N-EX11LH149g_NP_4XxZx-8";
+export const LEADS_TAB = "Leads";
+export const LEADS_HEADER = [
+  "Date-time (IST)", "Source", "Page URL", "Service", "Name", "Company / Society", "Mobile", "Email",
+  "City", "Site type", "Guards needed", "Timeline", "utm_source", "utm_medium", "utm_campaign",
+  "utm_content", "Lead owner", "First call time", "Score", "Survey date", "Proposal date", "Status", "Notes",
+];
 
 // Set in sessionStorage by a successful form submit; the thank-you page reads it
 // once so conversions are only counted for real submissions.

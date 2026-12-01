@@ -19,7 +19,8 @@ export default function ThankYouPage() {
             <span className={styles.mark} aria-hidden="true">✓</span>
             <h1 className={styles.title}>Thank you.</h1>
             <p className={styles.text}>
-              Our team will call you within 4 hours on working days. For job enquiries, please visit{" "}
+              A Crown manager will call you within one working hour (Mon–Sat, 9 am – 7 pm). For job
+              enquiries, please visit{" "}
               <Link href="/careers/">Careers</Link>.
             </p>
             <div className={styles.actions}>

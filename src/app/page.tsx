@@ -57,7 +57,7 @@ export default function HomePage() {
       <ProofStrip />
       <div className="bodySectionLayout">
         <InfoSplitSection showImage={false} content={ABOUT_DATA.homeAboutContent} />
-        <LeadForm service="Homepage" />
+        <LeadForm service="General enquiry" />
         <StatsValueSection />
         <CTASection {...homemissionCTA} />
         <SpecializedServicesSection />

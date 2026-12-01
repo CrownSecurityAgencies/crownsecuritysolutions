@@ -1,10 +1,12 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { trackEvent } from "@/lib/analytics";
 import { getUtm } from "@/lib/utm";
 import {
+  JOB_SEEKER_OPTION,
   LEAD_CITIES,
   LEAD_GUARD_COUNTS,
   LEAD_SITE_TYPES,
@@ -15,10 +17,12 @@ import { ENQUIRY_ANCHOR_ID } from "@/components/Analytics/EnquiryScroll";
 import styles from "./LeadForm.module.scss";
 
 interface LeadFormProps {
-  /** Page the form sits on, e.g. "Homepage" or a service name. Sent as a hidden field. */
+  /** Service name for service pages, "General enquiry" elsewhere. Sent as a hidden field. */
   service: string;
   title?: string;
   intro?: string;
+  /** "section" = full-width block (home, service pages); "embedded" = inside another layout (contact page). */
+  variant?: "section" | "embedded";
 }
 
 type Fields = {
@@ -62,8 +66,9 @@ function validate(values: Fields): Errors {
 
 export default function LeadForm({
   service,
-  title = "Discuss your security requirements",
-  intro = "Share a few details and our team will call you back, usually within 4 working hours.",
+  title = "Book a free site security review",
+  intro = "Tell us about your site. A Crown manager will call to arrange a free review.",
+  variant = "section",
 }: LeadFormProps) {
   const router = useRouter();
   const [values, setValues] = useState<Fields>(EMPTY);
@@ -71,6 +76,7 @@ export default function LeadForm({
   const [submitting, setSubmitting] = useState(false);
   const [serverError, setServerError] = useState("");
   const [started, setStarted] = useState(false);
+  const isJobSeeker = values.siteType === JOB_SEEKER_OPTION;
 
   const update = (key: keyof Fields) => (
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
@@ -78,6 +84,9 @@ export default function LeadForm({
     const value = e.target.value;
     setValues((prev) => ({ ...prev, [key]: value }));
     if (errors[key]) setErrors((prev) => ({ ...prev, [key]: undefined }));
+    if (key === "siteType" && value === JOB_SEEKER_OPTION) {
+      trackEvent("job_seeker_redirect", { form_name: "enquiry", service });
+    }
     if (!started) {
       setStarted(true);
       trackEvent("form_start", { form_name: "enquiry", service });
@@ -87,6 +96,10 @@ export default function LeadForm({
   const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (submitting) return;
+    if (isJobSeeker) {
+      router.push("/careers/");
+      return;
+    }
     setServerError("");
     const found = validate(values);
     setErrors(found);
@@ -142,7 +155,13 @@ export default function LeadForm({
     "aria-describedby": errors[key] ? `lead-${key}-error` : undefined,
   });
 
-  const select = (key: keyof Fields, label: string, options: string[], required: boolean) => (
+  const select = (
+    key: keyof Fields,
+    label: string,
+    options: string[],
+    required: boolean,
+    extra?: React.ReactNode
+  ) => (
     <div className={styles.field}>
       <label htmlFor={`lead-${key}`} className={styles.label}>
         {label}
@@ -155,22 +174,20 @@ export default function LeadForm({
         className={`${styles.control} ${errors[key] ? styles.invalid : ""}`}
         required={required}
       >
-        <option value="">Select</option>
+        <option value="">Select…</option>
         {options.map((option) => (
           <option key={option} value={option}>
             {option}
           </option>
         ))}
+        {extra}
       </select>
       {fieldError(key)}
     </div>
   );
 
-  return (
-    <section id={ENQUIRY_ANCHOR_ID} className={styles.section} aria-labelledby="lead-form-title">
-      <div className="pageLayout">
-        <div className="full-width-container">
-          <div className={styles.panel}>
+  const panel = (
+          <div className={`${styles.panel} ${variant === "embedded" ? styles.panelEmbedded : ""}`}>
             <div className={styles.intro}>
               <p className={styles.eyebrow}>Enquire now</p>
               <h2 id="lead-form-title" className={styles.title}>
@@ -248,7 +265,15 @@ export default function LeadForm({
                 </div>
 
                 {select("city", "City", LEAD_CITIES, true)}
-                {select("siteType", "Site type", LEAD_SITE_TYPES, true)}
+                {select(
+                  "siteType",
+                  "Site type",
+                  LEAD_SITE_TYPES,
+                  true,
+                  <optgroup label="Not a service enquiry?">
+                    <option value={JOB_SEEKER_OPTION}>{JOB_SEEKER_OPTION}</option>
+                  </optgroup>
+                )}
                 {select("guards", "Guards needed", LEAD_GUARD_COUNTS, false)}
                 {select("timeline", "When do you need it?", LEAD_TIMELINES, false)}
               </div>
@@ -259,18 +284,46 @@ export default function LeadForm({
                 </p>
               )}
 
-              <div className={styles.actions}>
-                <button type="submit" className={styles.submit} disabled={submitting}>
-                  {submitting ? "Sending…" : "Request a call back"}
-                  <span aria-hidden="true">→</span>
-                </button>
-                <p className={styles.note}>
-                  Looking for a job? <a href="/careers/">Visit Careers</a>
-                </p>
-              </div>
+              {isJobSeeker ? (
+                <div className={styles.jobNotice} role="status" aria-live="polite">
+                  <p className={styles.jobText}>
+                    This form is for security service enquiries. Job applications are handled on our Careers page.
+                  </p>
+                  <Link
+                    href="/careers/"
+                    className={styles.submit}
+                    onClick={() => trackEvent("job_seeker_careers_click", { form_name: "enquiry" })}
+                  >
+                    Go to Careers <span aria-hidden="true">→</span>
+                  </Link>
+                </div>
+              ) : (
+                <div className={styles.actions}>
+                  <button type="submit" className={styles.submit} disabled={submitting}>
+                    {submitting ? "Sending…" : "Request free review"}
+                    <span aria-hidden="true">→</span>
+                  </button>
+                  <p className={styles.note}>
+                    A Crown manager will call you within one working hour (Mon–Sat, 9 am – 7 pm).
+                  </p>
+                </div>
+              )}
             </form>
           </div>
-        </div>
+  );
+
+  if (variant === "embedded") {
+    return (
+      <section id={ENQUIRY_ANCHOR_ID} className={styles.section} aria-labelledby="lead-form-title">
+        {panel}
+      </section>
+    );
+  }
+
+  return (
+    <section id={ENQUIRY_ANCHOR_ID} className={styles.section} aria-labelledby="lead-form-title">
+      <div className="pageLayout">
+        <div className="full-width-container">{panel}</div>
       </div>
     </section>
   );

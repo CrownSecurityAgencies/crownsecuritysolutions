@@ -82,6 +82,12 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
+        {/* Save ad UTM tags as soon as the page starts loading, before any click can leave the page. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{var p=new URLSearchParams(location.search),k=["utm_source","utm_medium","utm_campaign","utm_content"];if(k.some(function(x){return p.get(x)})){var d={savedAt:Date.now()};k.forEach(function(x){d[x]=(p.get(x)||"").slice(0,120)});localStorage.setItem("crown_utm",JSON.stringify(d))}}catch(e){}`,
+          }}
+        />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         <link
