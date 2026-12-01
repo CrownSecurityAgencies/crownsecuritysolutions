@@ -1,0 +1,513 @@
+// /security-assessment ad landing page. Mobile first. Black #050505, gold #D39E29 (never on white), Inter.
+
+$black: #050505;
+$gold: #d39e29;
+$ink: #1a1a1a;
+$muted: #4a4a4a;
+
+// No site sticky bar here, so drop the body padding the main site reserves for it.
+:global(body):has(.page) {
+  padding-bottom: 0;
+}
+
+.page {
+  font-family: "Inter", sans-serif;
+  color: $ink;
+  background: #fff;
+}
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-inline: 16px;
+
+  @media (min-width: 768px) {
+    padding-inline: 32px;
+  }
+}
+
+// ---------- Header ----------
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: $black;
+  border-bottom: 1px solid rgba(211, 158, 41, 0.45);
+}
+
+.headerInner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  max-width: 1200px;
+  min-height: 60px;
+  margin: 0 auto;
+  padding: 8px 16px;
+
+  @media (min-width: 768px) {
+    padding-inline: 32px;
+    min-height: 72px;
+  }
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.brandName {
+  color: #fff;
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 1.2;
+
+  @media (max-width: 420px) {
+    font-size: 13px;
+    max-width: 8.5em;
+  }
+}
+
+.headerActions {
+  display: flex;
+  gap: 8px;
+  flex: none;
+}
+
+%headerBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 14px;
+  font-size: 14px;
+
+  @media (max-width: 420px) {
+    padding: 0 11px;
+    font-size: 13px;
+  }
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 2px;
+
+  &:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+  }
+}
+
+.callButton {
+  @extend %headerBtn;
+  color: $black;
+  background: $gold;
+
+  &:hover {
+    background: #e2b041;
+  }
+}
+
+.waButton {
+  @extend %headerBtn;
+  color: #fff;
+  background: #128c4a;
+
+  &:hover {
+    background: #0f7a40;
+  }
+}
+
+// ---------- Hero ----------
+.hero {
+  background: $black;
+  color: #fff;
+  padding-block: 28px 36px;
+
+  @media (min-width: 1024px) {
+    padding-block: 64px 72px;
+  }
+}
+
+.heroGrid {
+  display: grid;
+  gap: 20px;
+
+  @media (min-width: 1024px) {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    gap: 56px;
+    align-items: start;
+  }
+}
+
+.heroCopy {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  @media (min-width: 1024px) {
+    position: sticky;
+    top: 112px;
+  }
+}
+
+.eyebrow {
+  margin: 0;
+  color: $gold;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.heroTitle {
+  margin: 0;
+  font-size: clamp(1.75rem, 1.3rem + 2.4vw, 3.25rem);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+}
+
+.heroSub {
+  margin: 0;
+  color: #d6d6d6;
+  font-size: clamp(1rem, 0.95rem + 0.3vw, 1.175rem);
+  line-height: 1.55;
+}
+
+.heroForm {
+  // The shared form's own panel already has the dark styling; tighten it here.
+  & > section > div {
+    padding: 20px 16px;
+    border-top-width: 3px;
+
+    @media (min-width: 768px) {
+      padding: 28px;
+    }
+  }
+}
+
+// ---------- Trust bar ----------
+.trust {
+  background: $gold;
+  color: $black;
+}
+
+.trustList {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 16px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 16px;
+  list-style: none;
+  font-weight: 600;
+  font-size: 14px;
+
+  li:last-child {
+    grid-column: 1 / -1;
+  }
+
+  @media (min-width: 768px) {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px 40px;
+    padding: 18px 32px;
+    font-size: 16px;
+
+    li:last-child {
+      grid-column: auto;
+    }
+  }
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    &::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      flex: none;
+      background: $black;
+      border-radius: 50%;
+    }
+  }
+}
+
+// ---------- Generic sections ----------
+.section {
+  padding-block: 44px;
+
+  @media (min-width: 1024px) {
+    padding-block: 80px;
+  }
+}
+
+.sectionGrey {
+  background: #f3f3f1;
+}
+
+.h2,
+.h2Light {
+  margin: 0 0 24px;
+  font-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.375rem);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.h2 {
+  color: $black;
+}
+
+.h2Light {
+  color: #fff;
+}
+
+.h3 {
+  margin: 0 0 6px;
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: $black;
+}
+
+.section p {
+  margin: 0;
+  color: $muted;
+  line-height: 1.55;
+}
+
+// Who we protect
+.sectorGrid {
+  display: grid;
+  gap: 16px;
+
+  @media (min-width: 640px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @media (min-width: 1100px) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+  }
+}
+
+.sectorCard {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 1px solid #e3e3e3;
+  border-bottom: 3px solid $black;
+}
+
+.sectorImage {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.sectorBody {
+  padding: 16px;
+}
+
+// How it works
+.steps {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @media (min-width: 900px) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+  }
+}
+
+.step {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 18px;
+  background: #fff;
+  border: 1px solid #e3e3e3;
+}
+
+.stepNumber {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  background: $black;
+  color: $gold;
+  font-weight: 700;
+  font-size: 1.125rem;
+}
+
+// Compliance
+.complianceGrid {
+  display: grid;
+  gap: 16px;
+
+  @media (min-width: 768px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+}
+
+.complianceItem {
+  padding: 20px;
+  border: 1px solid #e3e3e3;
+  border-left: 4px solid $black;
+}
+
+// Technology
+.tech {
+  background: $black;
+  padding-block: 44px;
+
+  @media (min-width: 1024px) {
+    padding-block: 80px;
+  }
+}
+
+.techGrid {
+  display: grid;
+  gap: 20px;
+  align-items: center;
+
+  @media (min-width: 900px) {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: 48px;
+  }
+
+  .eyebrow {
+    margin-bottom: 8px;
+  }
+
+  .h2Light {
+    margin-bottom: 12px;
+  }
+}
+
+.techImage {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid rgba(211, 158, 41, 0.5);
+}
+
+.techText {
+  margin: 0;
+  color: #d6d6d6;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+
+// Clients
+.logoGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  @media (min-width: 640px) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  @media (min-width: 1024px) {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  li {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+    border: 1px solid #ececec;
+    background: #fff;
+  }
+
+  img {
+    width: 100%;
+    height: auto;
+    max-height: 64px;
+    object-fit: contain;
+  }
+}
+
+// Final CTA
+.final {
+  background: $black;
+  color: #fff;
+  padding-block: 44px;
+
+  @media (min-width: 1024px) {
+    padding-block: 80px;
+  }
+
+  .h2Light {
+    margin-bottom: 4px;
+  }
+}
+
+.waLarge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  align-self: flex-start;
+  min-height: 52px;
+  margin-top: 6px;
+  padding: 0 22px;
+  background: #128c4a;
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+
+  &:hover {
+    background: #0f7a40;
+  }
+
+  @media (max-width: 639px) {
+    align-self: stretch;
+  }
+}
+
+// Footer
+.footer {
+  background: #111;
+  color: #bdbdbd;
+  padding-block: 28px 32px;
+  font-size: 14px;
+  line-height: 1.6;
+  border-top: 1px solid rgba(211, 158, 41, 0.45);
+
+  p,
+  address {
+    margin: 0 0 6px;
+    font-style: normal;
+  }
+
+  a {
+    color: #fff;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+.footerBrand {
+  color: #fff;
+  font-weight: 600;
+}

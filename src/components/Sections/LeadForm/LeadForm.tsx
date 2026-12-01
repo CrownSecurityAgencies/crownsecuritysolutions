@@ -1,10 +1,10 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { trackEvent } from "@/lib/analytics";
-import { getUtm } from "@/lib/utm";
+import { getUtm, type UtmData } from "@/lib/utm";
 import {
   JOB_SEEKER_OPTION,
   LEAD_CITIES,
@@ -23,6 +23,13 @@ interface LeadFormProps {
   intro?: string;
   /** "section" = full-width block (home, service pages); "embedded" = inside another layout (contact page). */
   variant?: "section" | "embedded";
+  /** Prefix for field ids, so two forms can sit on one page. */
+  idPrefix?: string;
+  /** Id of the wrapping section (scroll target). */
+  anchorId?: string;
+  /** Hide the eyebrow/heading/intro (when the page already has its own headline). */
+  showIntro?: boolean;
+  submitLabel?: string;
 }
 
 type Fields = {
@@ -69,7 +76,13 @@ export default function LeadForm({
   title = "Book a free site security review",
   intro = "Tell us about your site. A Crown manager will call to arrange a free review.",
   variant = "section",
+  idPrefix = "lead",
+  anchorId = ENQUIRY_ANCHOR_ID,
+  showIntro = true,
+  submitLabel = "Request free review",
 }: LeadFormProps) {
+  const fid = (key: string) => `${idPrefix}-${key}`;
+  const titleId = fid("form-title");
   const router = useRouter();
   const [values, setValues] = useState<Fields>(EMPTY);
   const [errors, setErrors] = useState<Errors>({});
@@ -77,6 +90,13 @@ export default function LeadForm({
   const [serverError, setServerError] = useState("");
   const [started, setStarted] = useState(false);
   const isJobSeeker = values.siteType === JOB_SEEKER_OPTION;
+  // Ad tracking + page URL, filled when the page loads (also visible as hidden fields).
+  const [tracking, setTracking] = useState<UtmData & { page_url: string }>({
+    utm_source: "", utm_medium: "", utm_campaign: "", utm_content: "", utm_id: "", page_url: "",
+  });
+  useEffect(() => {
+    setTracking({ ...getUtm(), page_url: window.location.origin + window.location.pathname });
+  }, []);
 
   const update = (key: keyof Fields) => (
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
@@ -105,7 +125,7 @@ export default function LeadForm({
     setErrors(found);
     const firstError = Object.keys(found)[0];
     if (firstError) {
-      document.getElementById(`lead-${firstError}`)?.focus();
+      document.getElementById(fid(firstError))?.focus();
       return;
     }
 
@@ -143,16 +163,16 @@ export default function LeadForm({
 
   const fieldError = (key: keyof Fields) =>
     errors[key] ? (
-      <span id={`lead-${key}-error`} className={styles.errorText}>
+      <span id={fid(`${key}-error`)} className={styles.errorText}>
         {errors[key]}
       </span>
     ) : null;
 
   const a11y = (key: keyof Fields) => ({
-    id: `lead-${key}`,
+    id: fid(key),
     name: key,
     "aria-invalid": Boolean(errors[key]),
-    "aria-describedby": errors[key] ? `lead-${key}-error` : undefined,
+    "aria-describedby": errors[key] ? fid(`${key}-error`) : undefined,
   });
 
   const select = (
@@ -163,7 +183,7 @@ export default function LeadForm({
     extra?: React.ReactNode
   ) => (
     <div className={styles.field}>
-      <label htmlFor={`lead-${key}`} className={styles.label}>
+      <label htmlFor={fid(key)} className={styles.label}>
         {label}
         {required ? " *" : <span className={styles.optional}> (optional)</span>}
       </label>
@@ -187,26 +207,31 @@ export default function LeadForm({
   );
 
   const panel = (
-          <div className={`${styles.panel} ${variant === "embedded" ? styles.panelEmbedded : ""}`}>
+          <div className={`${styles.panel} ${variant === "embedded" || !showIntro ? styles.panelEmbedded : ""}`}>
+            {showIntro && (
             <div className={styles.intro}>
               <p className={styles.eyebrow}>Enquire now</p>
-              <h2 id="lead-form-title" className={styles.title}>
+              <h2 id={titleId} className={styles.title}>
                 {title}
               </h2>
               <p className={styles.lede}>{intro}</p>
             </div>
+            )}
 
             <form className={styles.form} onSubmit={onSubmit} noValidate>
               <input type="hidden" name="service" value={service} />
+              {(Object.keys(tracking) as (keyof typeof tracking)[]).map((key) => (
+                <input key={key} type="hidden" name={key} value={tracking[key]} readOnly />
+              ))}
               {/* Honeypot: hidden from people, filled in by bots */}
               <div className={styles.honeypot} aria-hidden="true">
-                <label htmlFor="lead-website">Website</label>
-                <input id="lead-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
+                <label htmlFor={fid("website")}>Website</label>
+                <input id={fid("website")} name="website" type="text" tabIndex={-1} autoComplete="off" />
               </div>
 
               <div className={styles.grid}>
                 <div className={styles.field}>
-                  <label htmlFor="lead-name" className={styles.label}>Name *</label>
+                  <label htmlFor={fid("name")} className={styles.label}>Name *</label>
                   <input
                     {...a11y("name")}
                     type="text"
@@ -220,7 +245,7 @@ export default function LeadForm({
                 </div>
 
                 <div className={styles.field}>
-                  <label htmlFor="lead-company" className={styles.label}>Company / Society name *</label>
+                  <label htmlFor={fid("company")} className={styles.label}>Company / Society name *</label>
                   <input
                     {...a11y("company")}
                     type="text"
@@ -234,7 +259,7 @@ export default function LeadForm({
                 </div>
 
                 <div className={styles.field}>
-                  <label htmlFor="lead-mobile" className={styles.label}>Mobile *</label>
+                  <label htmlFor={fid("mobile")} className={styles.label}>Mobile *</label>
                   <input
                     {...a11y("mobile")}
                     type="tel"
@@ -249,7 +274,7 @@ export default function LeadForm({
                 </div>
 
                 <div className={styles.field}>
-                  <label htmlFor="lead-email" className={styles.label}>
+                  <label htmlFor={fid("email")} className={styles.label}>
                     Email<span className={styles.optional}> (optional)</span>
                   </label>
                   <input
@@ -300,7 +325,7 @@ export default function LeadForm({
               ) : (
                 <div className={styles.actions}>
                   <button type="submit" className={styles.submit} disabled={submitting}>
-                    {submitting ? "Sending…" : "Request free review"}
+                    {submitting ? "Sending…" : submitLabel}
                     <span aria-hidden="true">→</span>
                   </button>
                   <p className={styles.note}>
@@ -314,14 +339,14 @@ export default function LeadForm({
 
   if (variant === "embedded") {
     return (
-      <section id={ENQUIRY_ANCHOR_ID} className={styles.section} aria-labelledby="lead-form-title">
+      <section id={anchorId} className={styles.section} aria-labelledby={showIntro ? titleId : undefined} aria-label={showIntro ? undefined : "Enquiry form"}>
         {panel}
       </section>
     );
   }
 
   return (
-    <section id={ENQUIRY_ANCHOR_ID} className={styles.section} aria-labelledby="lead-form-title">
+    <section id={anchorId} className={styles.section} aria-labelledby={showIntro ? titleId : undefined} aria-label={showIntro ? undefined : "Enquiry form"}>
       <div className="pageLayout">
         <div className="full-width-container">{panel}</div>
       </div>

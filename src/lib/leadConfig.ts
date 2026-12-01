@@ -33,6 +33,7 @@ export const LEADS_HEADER = [
   "Date-time (IST)", "Source", "Page URL", "Service", "Name", "Company / Society", "Mobile", "Email",
   "City", "Site type", "Guards needed", "Timeline", "utm_source", "utm_medium", "utm_campaign",
   "utm_content", "Lead owner", "First call time", "Score", "Survey date", "Proposal date", "Status", "Notes",
+  "utm_id",
 ];
 
 // Set in sessionStorage by a successful form submit; the thank-you page reads it

@@ -6,6 +6,7 @@ import GoogleAnalytics from "@/components/Analytics/GoogleAnalytics";
 import MarketingPixels from "@/components/Analytics/MarketingPixels";
 import EnquiryScroll from "@/components/Analytics/EnquiryScroll";
 import WhatsAppButton from "@/components/layout/WhatsAppButton/WhatsAppButton";
+import SiteChrome from "@/components/layout/SiteChrome";
 import { JsonLd } from "@/components/JsonLd/JsonLd";
 
 // ============================================
@@ -85,7 +86,7 @@ export default function RootLayout({
         {/* Save ad UTM tags as soon as the page starts loading, before any click can leave the page. */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{var p=new URLSearchParams(location.search),k=["utm_source","utm_medium","utm_campaign","utm_content"];if(k.some(function(x){return p.get(x)})){var d={savedAt:Date.now()};k.forEach(function(x){d[x]=(p.get(x)||"").slice(0,120)});localStorage.setItem("crown_utm",JSON.stringify(d))}}catch(e){}`,
+            __html: `try{var p=new URLSearchParams(location.search),k=["utm_source","utm_medium","utm_campaign","utm_content","utm_id"];if(k.some(function(x){return p.get(x)})){var d={savedAt:Date.now()};k.forEach(function(x){d[x]=(p.get(x)||"").slice(0,120)});localStorage.setItem("crown_utm",JSON.stringify(d))}}catch(e){}`,
           }}
         />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -98,15 +99,19 @@ export default function RootLayout({
       <body suppressHydrationWarning={true}>
         <JsonLd />
         {/* Header */}
-        <Header />
+        <SiteChrome>
+          <Header />
+        </SiteChrome>
 
         {/* Page Content */}
         <main>{children}</main>
 
         {/* Footer */}
-        <Footer />
-        <StickyContactCTA />
-        <WhatsAppButton />
+        <SiteChrome>
+          <Footer />
+          <StickyContactCTA />
+          <WhatsAppButton />
+        </SiteChrome>
         <GoogleAnalytics />
         <MarketingPixels />
         <EnquiryScroll />
