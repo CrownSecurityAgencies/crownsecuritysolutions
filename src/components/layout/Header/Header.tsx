@@ -113,7 +113,7 @@ const Header: React.FC = () => {
             ))}
           </ul>
           <div className={styles.ctaWrapper}>
-            <Link href="/contact-us" className={styles.contactButton}>
+            <Link href="/contact-us" className={styles.contactButton} onClick={closeMenu}>
               <Button
                 text="Contact us"
                 variant="primary"

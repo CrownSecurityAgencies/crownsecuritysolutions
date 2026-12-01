@@ -5,12 +5,13 @@ export const homepageHero: HeroSectionProps = {
   media: {
     type: "image",
     src: "/images/home/home-hero-guards-1920.webp",
+    mobileSrc: "/images/home/home-hero-guards-mobile.webp",
     alt: "Crown Security Agencies guards standing together",
   },
   content: {
     title: "Your Security. Our Priority.",
     description:
-      "For almost 30 years now, Crown Security Agencies has been India’s trusted security partner, combining disciplined manpower, ethical governance, and technology-driven systems to safeguard people, property, and peace of mind across 7 states.",
+      "Established in 1997, Crown Security Agencies has been India’s trusted security partner, combining disciplined manpower, ethical governance, and technology-driven systems to safeguard people, property, and peace of mind across 7 states.",
     buttons: [
       {
         text: "LEARN HOW",

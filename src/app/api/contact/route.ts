@@ -83,6 +83,7 @@ export async function POST(request: NextRequest) {
       second: '2-digit',
     });
 
+    const utm = (key: string) => (typeof values[key] === 'string' ? (values[key] as string).trim().slice(0, 160) : '');
     const rowData = [
       timestamp,
       body.name.trim(),
@@ -90,6 +91,9 @@ export async function POST(request: NextRequest) {
       body.contactNumber.trim(),
       body.service,
       body.message.trim(),
+      utm('utm_source'),
+      utm('utm_medium'),
+      utm('utm_campaign'),
     ];
 
     // Append data to Google Sheet

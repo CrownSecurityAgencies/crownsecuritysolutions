@@ -2,7 +2,7 @@
 'use client';
 
 import React from 'react';
-import Image from 'next/image';
+import Image, { getImageProps } from 'next/image';
 import Link from 'next/link';
 import Button, { ArrowIcon } from '@/components/UI/Button/Button';
 import { HeroSectionProps } from '@/types/hero';
@@ -27,7 +27,22 @@ const HeroSection: React.FC<HeroSectionProps> = ({
 
       {/* Background Media */}
       <div className={styles.mediaWrapper}>
-        {media.type === 'image' ? (
+        {media.type === 'image' && media.mobileSrc ? (
+          // Phones get a lighter portrait crop; desktop keeps the full-width image.
+          <picture>
+            <source
+              media="(max-width: 767px)"
+              srcSet={getImageProps({ src: media.mobileSrc, alt: '', fill: true, unoptimized: true }).props.src}
+            />
+            <img
+              {...getImageProps({ src: media.src, alt: media.alt || 'Hero background', fill: true, unoptimized: true }).props}
+              className={styles.media}
+              fetchPriority="high"
+              loading="eager"
+              decoding="async"
+            />
+          </picture>
+        ) : media.type === 'image' ? (
           <Image
             src={media.src}
             alt={media.alt || 'Hero background'}

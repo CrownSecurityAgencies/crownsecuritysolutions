@@ -1,0 +1,86 @@
+.page {
+  display: flex;
+  align-items: center;
+  min-height: 70vh;
+  padding-block: clamp(7rem, 5rem + 6vw, 11rem) clamp(4rem, 3rem + 4vw, 7rem);
+  font-family: "Inter", sans-serif;
+}
+
+.card {
+  max-width: 44rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.25rem;
+}
+
+.mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  background: #050505;
+  color: #d39e29;
+  font-size: 1.5rem;
+}
+
+.title {
+  margin: 0;
+  color: #050505;
+  font-size: clamp(2rem, 1.5rem + 2vw, 3.25rem);
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+.text {
+  margin: 0;
+  color: #2b2b2b;
+  font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+  line-height: 1.6;
+
+  a {
+    color: #050505;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.primary,
+.secondary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0.75rem 1.5rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.primary {
+  background: #050505;
+  color: #ffffff;
+
+  &:hover {
+    color: #d39e29;
+  }
+}
+
+.secondary {
+  border: 1px solid #050505;
+  color: #050505;
+
+  &:hover {
+    background: #050505;
+    color: #ffffff;
+  }
+}

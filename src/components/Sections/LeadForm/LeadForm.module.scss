@@ -1,0 +1,234 @@
+// Short enquiry form shown near the top of the homepage and every service page.
+// Crown Black panel, gold used only on dark backgrounds.
+
+.section {
+  width: 100%;
+  // Keep the form clear of the fixed header when scrolled to.
+  scroll-margin-top: clamp(4.5rem, 3.5rem + 2vw, 6rem);
+}
+
+.panel {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.6fr);
+  gap: clamp(1.5rem, 0.8rem + 3vw, 4rem);
+  background: #050505;
+  color: #ffffff;
+  padding: clamp(1.5rem, 0.9rem + 2.6vw, 4rem);
+  border-top: 3px solid #d39e29;
+  font-family: "Inter", sans-serif;
+
+  @media (max-width: 1023px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+// Inside another layout (contact page): stack the intro above the fields.
+.panelEmbedded {
+  grid-template-columns: 1fr;
+  height: 100%;
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.eyebrow {
+  margin: 0;
+  color: #d39e29;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(1.5rem, 1.1rem + 1.6vw, 2.5rem);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.lede {
+  margin: 0;
+  color: #cfcfcf;
+  font-size: clamp(0.9375rem, 0.9rem + 0.2vw, 1.0625rem);
+  line-height: 1.6;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem 1.25rem;
+
+  @media (max-width: 639px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  min-width: 0;
+}
+
+.label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #ffffff;
+}
+
+.optional {
+  color: #a8a8a8;
+  font-weight: 400;
+}
+
+.control {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.75rem 0.875rem;
+  border: 1px solid #3a3a3a;
+  border-radius: 0;
+  background-color: #141414;
+  color: #ffffff;
+  font: inherit;
+  font-size: 16px; // 16px stops iOS zooming into the field
+  line-height: 1.4;
+  appearance: none;
+  -webkit-appearance: none;
+
+  &:focus {
+    outline: none;
+    border-color: #d39e29;
+    box-shadow: 0 0 0 1px #d39e29;
+  }
+}
+
+select.control {
+  padding-right: 2.5rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23d39e29' stroke-width='1.6' fill='none'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.9rem center;
+  cursor: pointer;
+
+  option {
+    background: #ffffff;
+    color: #050505;
+  }
+}
+
+.invalid {
+  border-color: #ff5a5f;
+}
+
+.errorText {
+  color: #ff8a8e;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
+.serverError {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  border-left: 3px solid #f20f20;
+  background: #1c0b0b;
+  color: #ffd2d3;
+  font-size: 0.9375rem;
+}
+
+// Button with the call-back promise in small text underneath.
+.actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  min-height: 52px;
+  padding: 0.875rem 1.75rem;
+  border: 0;
+  background: #d39e29;
+  color: #050505;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+
+  &:hover:not(:disabled) {
+    background: #e2b041;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 3px;
+  }
+
+  &:disabled {
+    opacity: 0.7;
+    cursor: wait;
+  }
+
+  @media (max-width: 639px) {
+    width: 100%;
+  }
+}
+
+.note {
+  margin: 0;
+  color: #bdbdbd;
+  font-size: 0.875rem;
+  line-height: 1.5;
+
+  a {
+    color: #ffffff;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+
+    &:hover {
+      color: #d39e29;
+    }
+  }
+}
+
+.jobNotice {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.875rem;
+  padding: 1rem 1.25rem;
+  border-left: 3px solid #d39e29;
+  background: #141414;
+
+  .submit {
+    text-decoration: none;
+  }
+}
+
+.jobText {
+  margin: 0;
+  color: #e6e6e6;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.honeypot {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}

@@ -5,14 +5,13 @@ import SectionHeader from '@/components/UI/SectionHeader/SectionHeader';
 import styles from './StatsValueSection.module.scss';
 
 const StatsValueSection: React.FC = () => {
-  const [counters, setCounters] = useState<number[]>([0, 0, 0, 0, 0]);
+  const [counters, setCounters] = useState<number[]>([0, 0, 0, 0]);
   const [hasAnimated, setHasAnimated] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
 
   const statistics = [
     { number: '1997', label: 'Established', target: 1997 },
     { number: '25000CR+', label: 'Secured', target: 25000 },
-    { number: '100+', label: 'Happy Clients', target: 100 },
     { number: '2000+', label: 'Security Personnel', target: 2000 },
     { number: '200+', label: 'Operational Sites', target: 200 },
   ];

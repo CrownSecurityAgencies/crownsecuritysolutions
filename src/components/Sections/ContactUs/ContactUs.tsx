@@ -2,7 +2,7 @@ import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import styles from './ContactUs.module.scss';
-import ContactForm from '@/components/Sections/ContactForm/ContactForm';
+import LeadForm from '@/components/Sections/LeadForm/LeadForm';
 
 const ContactUs: React.FC = () => {
     return (
@@ -41,7 +41,7 @@ const ContactUs: React.FC = () => {
                                     View Career Opportunities <span aria-hidden="true">→</span>
                                 </Link>
                             </aside>
-                            <ContactForm />
+                            <LeadForm service="General enquiry" variant="embedded" />
                         </div>
                     </div>
                     <div className={styles.lowerContainer}>

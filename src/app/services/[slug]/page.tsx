@@ -11,6 +11,7 @@ import Testimonials from '@/components/Sections/Testimonials/Testimonials';
 import InfiniteCarousel from '@/components/Sections/InfiniteCarousel/InfiniteCarousel';
 import styles from './page.module.scss';
 import EndCta from '@/components/Sections/EndCta/EndCta';
+import LeadForm from '@/components/Sections/LeadForm/LeadForm';
 
 interface ServicePageProps {
   params: Promise<{
@@ -149,6 +150,7 @@ export default async function ServicePage({ params }: ServicePageProps) {
       <HeroSection {...service.heroData} />
       <div className="bodySectionLayout">
         <InfoSplitSection content={service.infoSplitData} showImage={false} />
+        <LeadForm service={service.title} />
         <CoreValuesSection
           values={service.coreValuesData}
           title={service.coreValuesTitle || "Our Expertise"}
