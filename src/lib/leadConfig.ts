@@ -6,7 +6,7 @@ export const WHATSAPP_NUMBER = "918108107824";
 export const WHATSAPP_MESSAGE = "Hi, I'd like to discuss security for my site";
 
 // LinkedIn Insight Tag partner ID (from LinkedIn Campaign Manager).
-export const LINKEDIN_PARTNER_ID = "";
+export const LINKEDIN_PARTNER_ID = "11435001";
 
 // Meta Pixel ID (from Meta Business Manager).
 export const META_PIXEL_ID = "";
