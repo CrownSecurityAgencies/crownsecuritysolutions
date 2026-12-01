@@ -2,7 +2,7 @@
 // A feature stays switched off while its value is empty.
 
 // WhatsApp number in international format, digits only (e.g. "919876543210").
-export const WHATSAPP_NUMBER = "";
+export const WHATSAPP_NUMBER = "918108107824";
 export const WHATSAPP_MESSAGE = "Hi, I'd like to discuss security for my site";
 
 // LinkedIn Insight Tag partner ID (from LinkedIn Campaign Manager).
