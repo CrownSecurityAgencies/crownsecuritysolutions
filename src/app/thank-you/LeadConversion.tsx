@@ -31,19 +31,20 @@ export default function LeadConversion() {
       utm_campaign: utm.utm_campaign || undefined,
     });
 
-    // Ad platforms may still be loading; retry briefly.
+    // Meta Pixel loads after the page becomes interactive; wait for it (up to ~10 s),
+    // then send one standard Lead event. The submit flag above is cleared on first read,
+    // so a refresh or a second visit to this page never sends another Lead.
     let tries = 0;
-    const fire = () => {
-      const w = window as Window & { fbq?: (...a: unknown[]) => void; lintrk?: (...a: unknown[]) => void };
-      if (w.fbq || w.lintrk || tries > 20) {
-        w.fbq?.("track", "Lead", { content_name: detail!.service });
-        // LinkedIn counts this page URL as the conversion (set up in Campaign Manager).
+    const fireMetaLead = () => {
+      const w = window as Window & { fbq?: (...a: unknown[]) => void };
+      if (w.fbq) {
+        w.fbq("track", "Lead", { content_name: detail!.service });
         return;
       }
-      tries += 1;
-      window.setTimeout(fire, 250);
+      if (tries++ < 40) window.setTimeout(fireMetaLead, 250);
     };
-    fire();
+    fireMetaLead();
+    // LinkedIn counts this page's URL as the conversion (rule set in Campaign Manager).
   }, []);
 
   return null;

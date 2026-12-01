@@ -9,7 +9,7 @@ export const WHATSAPP_MESSAGE = "Hi, I'd like to discuss security for my site";
 export const LINKEDIN_PARTNER_ID = "11435001";
 
 // Meta Pixel ID (from Meta Business Manager).
-export const META_PIXEL_ID = "";
+export const META_PIXEL_ID = "1881420396324151";
 
 export const LEAD_CITIES = ["Mumbai", "Thane", "Navi Mumbai", "Pune", "Other"];
 export const LEAD_SITE_TYPES = [
