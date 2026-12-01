@@ -35,7 +35,7 @@ export const videoTestimonials: VideoTestimonial[] = [
 export const testimonials: Testimonial[] = [
   {
     id: 1,
-    quote: "We are pleased and contended with the professionalism display by Crown, their staffs is well groomed and are doing a great job under trying circumstances.",
+    quote: "We are pleased and contented with the professionalism display by Crown, their staffs is well groomed and are doing a great job under trying circumstances.",
     companyLogo: "https://placehold.co/400x400.webp",
     companyName: "TVS",
     personName: "Mr. S. G. Chakalabi",

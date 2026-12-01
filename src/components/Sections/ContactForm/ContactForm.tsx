@@ -3,6 +3,9 @@ import { trackEvent } from '@/lib/analytics';
 
 import React, { useState } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import { getUtm } from '@/lib/utm';
+import { LEAD_SUBMITTED_KEY } from '@/lib/leadConfig';
 import Button, { ArrowIcon } from '@/components/UI/Button/Button';
 import { services } from '@/data/services';
 import styles from './ContactForm.module.scss';
@@ -27,6 +30,7 @@ interface FormErrors {
 }
 
 const ContactForm: React.FC = () => {
+  const router = useRouter();
   const [formData, setFormData] = useState<FormData>({
     name: '',
     email: '',
@@ -108,14 +112,16 @@ const ContactForm: React.FC = () => {
         headers: {
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({ ...formData, ...getUtm() }),
       });
 
       if (response.ok) {
-        trackEvent('generate_lead', { form_name: 'contact', service: formData.service || undefined });
-        setIsSuccess(true);
-        setModalMessage('Your message has been successfully submitted. Our team will get back to you within 24hrs.');
-        setIsModalOpen(true);
+        try {
+          sessionStorage.setItem(LEAD_SUBMITTED_KEY, JSON.stringify({ form: 'contact', service: formData.service }));
+        } catch {
+          /* storage blocked: the thank-you page still shows */
+        }
+        router.push('/thank-you/');
 
         // Reset form after successful submission
         setFormData({

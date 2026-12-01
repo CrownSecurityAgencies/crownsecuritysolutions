@@ -13,6 +13,8 @@ import Testimonials from '@/components/Sections/Testimonials/Testimonials';
 import StackedScroll from '@/components/UI/StackedScroll/StackedScroll';
 import { ABOUT_DATA } from '@/data/about';
 import EndCta from '@/components/Sections/EndCta/EndCta';
+import ProofStrip from '@/components/Sections/ProofStrip/ProofStrip';
+import LeadForm from '@/components/Sections/LeadForm/LeadForm';
 
 // Enable SSG with ISR (revalidate every 1 hour)
 export const revalidate = 3600;
@@ -52,8 +54,10 @@ export default function HomePage() {
   return (
     <>
       <HeroSection {...homepageHero} />
+      <ProofStrip />
       <div className="bodySectionLayout">
         <InfoSplitSection showImage={false} content={ABOUT_DATA.homeAboutContent} />
+        <LeadForm service="Homepage" />
         <StatsValueSection />
         <CTASection {...homemissionCTA} />
         <SpecializedServicesSection />

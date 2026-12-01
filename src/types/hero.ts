@@ -18,6 +18,8 @@ export interface HeroContent {
 export interface HeroMedia {
   type: 'image' | 'video';
   src: string;
+  /** Optional lighter, portrait image used on phones (max-width 767px). */
+  mobileSrc?: string;
   alt?: string;
   poster?: string; // For video poster image
   videoProps?: {

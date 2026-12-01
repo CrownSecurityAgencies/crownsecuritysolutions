@@ -1,0 +1,61 @@
+.strip {
+  width: 100%;
+  background: #050505;
+  border-bottom: 1px solid #d39e29;
+  font-family: "Inter", sans-serif;
+}
+
+.list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  max-width: 1920px;
+  margin: 0 auto;
+  padding: 1rem clamp(1.172rem, 0rem + 5.208vw, 6.25rem);
+  list-style: none;
+  row-gap: 0.5rem;
+
+  @media (max-width: 767px) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.625rem 1rem;
+    justify-items: start;
+  }
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  color: #ffffff;
+  font-size: clamp(0.8125rem, 0.76rem + 0.25vw, 1rem);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+
+  // Gold dot separators on wide screens
+  & + &::before {
+    content: "";
+    display: inline-block;
+    width: 5px;
+    height: 5px;
+    margin: 0 clamp(1rem, 0.5rem + 1.5vw, 2rem);
+    background: #d39e29;
+    border-radius: 50%;
+  }
+
+  @media (max-width: 767px) {
+    white-space: normal;
+
+    &::before,
+    & + &::before {
+      content: "";
+      flex: none;
+      width: 5px;
+      height: 5px;
+      margin: 0 0.5rem 0 0;
+      background: #d39e29;
+      border-radius: 50%;
+    }
+  }
+}
