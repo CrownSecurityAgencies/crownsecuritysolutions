@@ -79,14 +79,25 @@ const ContactUs: React.FC = () => {
                                             Phone: <a href="tel:+918108107824">+91 8108107824</a>
                                         </p>
                                     </div>
-                                    <p className={styles.contactName}>Mr. Hillol Nag <br />Head of Department (HOD)</p>
-                                    <div className={styles.infoLinkGroup}>
-                                        <p className={styles.infoLink}>
-                                            Email: <a href="mailto:hillol.nag@crownsecuritysolutions.com">hillol.nag@crownsecuritysolutions.com</a>
-                                        </p>
-                                        <p className={styles.infoLink}>
-                                            Phone: <a href="tel:+918108107819">+91 8108107819</a>
-                                        </p>
+                                    <div className={styles.contactPerson}>
+                                        <Image
+                                            src="/images/team/hillol_nag.webp"
+                                            alt="Mr. Hillol Nag, Head of Department, Crown Security Agencies"
+                                            width={88}
+                                            height={88}
+                                            className={styles.contactPhoto}
+                                        />
+                                        <div>
+                                            <p className={styles.contactName}>Mr. Hillol Nag <br />Head of Department (HOD)</p>
+                                            <div className={styles.infoLinkGroup}>
+                                                <p className={styles.infoLink}>
+                                                    Email: <a href="mailto:hillol.nag@crownsecuritysolutions.com">hillol.nag@crownsecuritysolutions.com</a>
+                                                </p>
+                                                <p className={styles.infoLink}>
+                                                    Phone: <a href="tel:+918108107819">+91 8108107819</a>
+                                                </p>
+                                            </div>
+                                        </div>
                                     </div>
                                 </div>
                             </div>

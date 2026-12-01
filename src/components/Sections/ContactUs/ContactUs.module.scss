@@ -296,3 +296,22 @@
   background-color: rgba(255, 255, 255, 0.25);
 }
 
+
+// Named contact with photo (Primary Contacts card)
+.contactPerson {
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(0.875rem, 0.6rem + 1vw, 1.25rem);
+  margin-top: 0.5rem;
+}
+
+.contactPhoto {
+  flex: none;
+  width: clamp(64px, 3.5rem + 2vw, 88px);
+  height: clamp(64px, 3.5rem + 2vw, 88px);
+  object-fit: cover;
+  object-position: top center;
+  border: 2px solid #d39e29;
+  border-radius: 50%;
+  background: #1a1a1a;
+}
