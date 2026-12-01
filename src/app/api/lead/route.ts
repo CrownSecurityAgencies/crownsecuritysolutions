@@ -60,6 +60,7 @@ export async function POST(request: NextRequest) {
     utm_medium: str(input.utm_medium, 120),
     utm_campaign: str(input.utm_campaign, 160),
     utm_content: str(input.utm_content, 160),
+    utm_id: str(input.utm_id, 120),
   };
 
   const digits = lead.mobile.replace(/\D/g, "");
@@ -78,12 +79,15 @@ export async function POST(request: NextRequest) {
     hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false,
   });
 
-  // Fills the columns up to utm_content; the team fills Lead owner → Notes by hand.
+  // Fills the columns up to utm_content, plus utm_id in the last column (X);
+  // the team fills Lead owner → Notes by hand.
   // Written with valueInputOption RAW, so nothing is ever read as a formula.
   const row = [
     timestamp, "Website", lead.page, lead.service, lead.name, lead.company, lead.mobile, lead.email,
     lead.city, lead.siteType, lead.guards, lead.timeline,
     lead.utm_source, lead.utm_medium, lead.utm_campaign, lead.utm_content,
+    "", "", "", "", "", "", "", // Lead owner … Notes (team columns)
+    lead.utm_id,
   ];
 
   // 1. Google Sheet. The lead is only acknowledged once it is saved here.
@@ -108,7 +112,7 @@ export async function POST(request: NextRequest) {
       ["Email", lead.email], ["City", lead.city], ["Site type", lead.siteType],
       ["Guards needed", lead.guards], ["Timeline", lead.timeline], ["Service", lead.service],
       ["Page URL", lead.page],
-      ["Source", [lead.utm_source, lead.utm_medium, lead.utm_campaign, lead.utm_content].filter(Boolean).join(" / ")],
+      ["Source", [lead.utm_source, lead.utm_medium, lead.utm_campaign, lead.utm_content, lead.utm_id].filter(Boolean).join(" / ")],
       ["Received (IST)", timestamp],
     ]);
   } catch (error) {
