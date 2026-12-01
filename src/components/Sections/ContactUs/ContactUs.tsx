@@ -112,7 +112,7 @@ const ContactUs: React.FC = () => {
                                 <div className={styles.serviceBlock}>
                                     <h3 className={styles.serviceTitle}>Response Time</h3>
                                     <p className={styles.serviceText}>
-                                        All inquiries are acknowledged within 4 hours and responded to within 24 hours with tailored recommendations.
+                                        A Crown manager will call you within one working hour (Mon–Sat, 9 am – 7 pm).
                                     </p>
                                     <p className={styles.serviceText}>We believe prompt communication is the first step toward building lasting client confidence.</p>
                                 </div>
