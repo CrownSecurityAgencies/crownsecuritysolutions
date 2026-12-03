@@ -50,10 +50,10 @@ const Footer: React.FC = () => {
             <div className={styles.grid}>
               <div className={styles.brand}>
                 <Image
-                  src="/logo_black.png"
+                  src="/logo_black_tm.svg"
                   alt="Crown Security Agencies"
-                  width={171}
-                  height={40}
+                  width={364}
+                  height={80}
                 />
                 <p className={styles.brandText}>
                   Trusted security services designed to protect people,

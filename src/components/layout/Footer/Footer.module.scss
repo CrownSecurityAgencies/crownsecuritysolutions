@@ -31,9 +31,11 @@
   gap: 1rem;
 
   img {
-    max-width: 224px;
-    height: auto;
-    width: 100%;
+    // Logo with TM: fixed height, width follows the artwork (slightly wider than before).
+    height: 49px;
+    width: auto;
+    max-width: none;
+    align-self: flex-start;
     display: block;
   }
 }
