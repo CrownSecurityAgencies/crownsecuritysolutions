@@ -88,7 +88,7 @@ export default function SecurityAssessmentPage() {
         <div className={styles.headerInner}>
           <span className={styles.brand}>
             <Image src="/images/css_logo.svg" alt="" width={44} height={30} priority />
-            <span className={styles.brandName}>Crown Security Agencies</span>
+            <span className={styles.brandName}>Crown Security Agencies<sup className={styles.tm}>™</sup></span>
           </span>
           <div className={styles.headerActions}>
             <a href={PHONE_TEL} className={styles.callButton} aria-label={`Call Crown Security Agencies on ${PHONE_DISPLAY}`}>
@@ -272,7 +272,7 @@ export default function SecurityAssessmentPage() {
       {/* Footer: address, phone, PSARA line, privacy policy */}
       <footer className={styles.footer}>
         <div className={styles.container}>
-          <p className={styles.footerBrand}>Crown Security Agencies</p>
+          <p className={styles.footerBrand}>Crown Security Agencies<sup className={styles.tm}>™</sup></p>
           <address className={styles.footerAddress}>
             Head Office: Elite&apos;s Hajra Mansion, 02, off Doctor Ansari Road, 2nd Rabodi, Thane West, Thane,
             Maharashtra 400601
