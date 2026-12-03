@@ -34,7 +34,7 @@ const Header: React.FC = () => {
             height={38}
             priority
           />
-          <span className={styles.logoText}>Crown Security Agencies</span>
+          <span className={styles.logoText}>Crown Security Agencies<sup className={styles.tm}>™</sup></span>
         </Link>
 
         <nav className={`${styles.nav} ${isMenuOpen ? styles.navOpen : ''}`}>

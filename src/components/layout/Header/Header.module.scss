@@ -41,6 +41,19 @@
   letter-spacing: 0.2px;
 }
 
+.tm {
+  font-size: 0.45em;
+  vertical-align: super;
+  margin-left: 1px;
+}
+
+// The TM adds a few pixels; on the narrowest phones shrink the name slightly so the menu button stays on screen.
+@media (max-width: 359px) {
+  .logoText {
+    font-size: 0.84rem;
+  }
+}
+
 .nav {
   flex: 1;
   display: flex;
