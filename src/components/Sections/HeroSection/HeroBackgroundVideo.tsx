@@ -6,47 +6,34 @@ import styles from './HeroSection.module.scss';
 
 interface HeroBackgroundVideoProps {
   src: string;
-  /** Lighter file for phones (below 768px). Falls back to src. */
-  mobileSrc?: string;
 }
 
-// Looping hero video that sits on top of the hero image.
-// - The image shows straight away; the video only starts downloading once the page has
-//   finished loading, then fades in when it is actually playing.
-// - Browsers only allow autoplay when muted, so it starts silent with a sound button.
-//   Turning sound on restarts the video from the beginning.
+// Homepage hero video (no still image underneath).
+// - Starts loading straight away and plays muted (browsers only allow muted autoplay).
+// - The sound button turns sound on from wherever the video is; it does not restart it.
 // - If the hero scrolls out of view, sound is muted again.
-// - Phones show the same widescreen video in full, with the text in a section below it.
-// - Reduced-motion and data-saver visitors keep the image.
-export default function HeroBackgroundVideo({ src, mobileSrc }: HeroBackgroundVideoProps) {
+// - If the phone blocks autoplay (e.g. iPhone Low Power Mode), the button becomes "Play video".
+// - Reduced-motion visitors get the video paused until they press play.
+export default function HeroBackgroundVideo({ src }: HeroBackgroundVideoProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
-  const [enabled, setEnabled] = useState(false);
   const [playing, setPlaying] = useState(false);
+  const [blocked, setBlocked] = useState(false);
   const [soundOn, setSoundOn] = useState(false);
-  const [isPhone, setIsPhone] = useState(false);
-
-  useEffect(() => {
-    setIsPhone(window.matchMedia('(max-width: 767px)').matches);
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
-    if (reducedMotion || saveData) return;
-
-    const start = () => setEnabled(true);
-    if (document.readyState === 'complete') {
-      const id = window.setTimeout(start, 300);
-      return () => window.clearTimeout(id);
-    }
-    window.addEventListener('load', start, { once: true });
-    return () => window.removeEventListener('load', start);
-  }, []);
 
   useEffect(() => {
     const video = videoRef.current;
-    if (!enabled || !video) return;
-    video.muted = true; // required for autoplay in every browser
-    video.play().catch(() => {
-      /* autoplay blocked: keep showing the image */
-    });
+    if (!video) return;
+    video.muted = true;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      video.pause();
+      setBlocked(true);
+    } else {
+      // The video may already be playing before this script loads, so check rather than wait for the event.
+      video
+        .play()
+        .then(() => setPlaying(true))
+        .catch(() => setBlocked(true));
+    }
 
     // Mute again when the hero is scrolled out of view.
     const observer = new IntersectionObserver(
@@ -60,15 +47,15 @@ export default function HeroBackgroundVideo({ src, mobileSrc }: HeroBackgroundVi
     );
     observer.observe(video);
     return () => observer.disconnect();
-  }, [enabled]);
+  }, []);
 
   const toggleSound = () => {
     const video = videoRef.current;
     if (!video) return;
-    if (video.muted) {
-      video.currentTime = 0;
+    if (video.muted || video.paused) {
       video.muted = false;
       video.play().catch(() => {});
+      setBlocked(false);
       setSoundOn(true);
       trackEvent('hero_video_sound_on');
     } else {
@@ -77,14 +64,14 @@ export default function HeroBackgroundVideo({ src, mobileSrc }: HeroBackgroundVi
     }
   };
 
-  if (!enabled) return null;
+  const label = blocked && !playing ? 'Play video' : soundOn ? 'Sound on' : 'Tap for sound';
 
   return (
     <>
       <video
         ref={videoRef}
-        className={`${styles.media} ${styles.bgVideo} ${playing ? styles.bgVideoVisible : ''}`}
-        src={isPhone && mobileSrc ? mobileSrc : src}
+        className={`${styles.media} ${styles.bgVideo}`}
+        src={src}
         muted
         loop
         playsInline
@@ -92,9 +79,13 @@ export default function HeroBackgroundVideo({ src, mobileSrc }: HeroBackgroundVi
         preload="auto"
         aria-label="Crown Security Agencies services video"
         disablePictureInPicture
-        onPlaying={() => setPlaying(true)}
+        onPlaying={() => {
+          setPlaying(true);
+          setBlocked(false);
+        }}
+        onPause={() => setPlaying(false)}
       />
-      {playing && (
+      {(playing || blocked) && (
         <button
           type="button"
           className={styles.soundToggle}
@@ -111,7 +102,7 @@ export default function HeroBackgroundVideo({ src, mobileSrc }: HeroBackgroundVi
               <path fill="currentColor" d="M16.5 12A4.5 4.5 0 0 0 14 7.97v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51A8.8 8.8 0 0 0 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3 3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06a8.99 8.99 0 0 0 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4 9.91 6.09 12 8.18V4z" />
             </svg>
           )}
-          <span>{soundOn ? 'Sound on' : 'Tap for sound'}</span>
+          <span>{label}</span>
         </button>
       )}
     </>
