@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import GoogleSheetsService from "@/lib/google-services/sheets";
 import { sendLeadEmail } from "@/lib/leads/notify";
+import { leadSource } from "@/lib/leads/leadSource";
 import {
   JOB_SEEKER_OPTION,
   LEAD_CITIES,
@@ -61,7 +62,14 @@ export async function POST(request: NextRequest) {
     utm_campaign: str(input.utm_campaign, 160),
     utm_content: str(input.utm_content, 160),
     utm_id: str(input.utm_id, 120),
+    referrer: str(input.referrer, 300),
+    landing_page: str(input.landing_page, 200),
+    click_id: str(input.click_id, 20),
   };
+  const source = leadSource({
+    referrer: lead.referrer, clickId: lead.click_id, utmSource: lead.utm_source, utmMedium: lead.utm_medium,
+  });
+  const landing = lead.landing_page ? pageUrl(lead.landing_page) : "";
 
   const digits = lead.mobile.replace(/\D/g, "");
   if (!lead.name || !lead.company || !lead.city || !lead.siteType) {
@@ -79,8 +87,8 @@ export async function POST(request: NextRequest) {
     hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false,
   });
 
-  // Fills the columns up to utm_content, plus utm_id in the last column (X);
-  // the team fills Lead owner → Notes by hand.
+  // Fills the columns up to utm_content, plus utm_id (X), and Lead source / Referrer / Landing page (Z–AB).
+  // The team fills Lead owner → Notes by hand; the alert script ticks "Alert sent" (Y).
   // Written with valueInputOption RAW, so nothing is ever read as a formula.
   const row = [
     timestamp, "Website", lead.page, lead.service, lead.name, lead.company, lead.mobile, lead.email,
@@ -88,6 +96,8 @@ export async function POST(request: NextRequest) {
     lead.utm_source, lead.utm_medium, lead.utm_campaign, lead.utm_content,
     "", "", "", "", "", "", "", // Lead owner … Notes (team columns)
     lead.utm_id,
+    "", // Alert sent (ticked by the alert script)
+    source, lead.referrer, landing,
   ];
 
   // 1. Google Sheet. The lead is only acknowledged once it is saved here.
@@ -112,6 +122,7 @@ export async function POST(request: NextRequest) {
       ["Email", lead.email], ["City", lead.city], ["Site type", lead.siteType],
       ["Guards needed", lead.guards], ["Timeline", lead.timeline], ["Service", lead.service],
       ["Page URL", lead.page],
+      ["Lead source", source],
       ["Source", [lead.utm_source, lead.utm_medium, lead.utm_campaign, lead.utm_content, lead.utm_id].filter(Boolean).join(" / ")],
       ["Received (IST)", timestamp],
     ]);

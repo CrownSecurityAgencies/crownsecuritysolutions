@@ -4,7 +4,7 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { trackEvent } from "@/lib/analytics";
-import { getUtm, type UtmData } from "@/lib/utm";
+import { getUtm, getVisit, type UtmData } from "@/lib/utm";
 import {
   JOB_SEEKER_OPTION,
   LEAD_CITIES,
@@ -139,6 +139,7 @@ export default function LeadForm({
           service,
           page: window.location.pathname,
           ...getUtm(),
+          ...getVisit(),
           website: (e.currentTarget.elements.namedItem("website") as HTMLInputElement | null)?.value ?? "",
         }),
       });

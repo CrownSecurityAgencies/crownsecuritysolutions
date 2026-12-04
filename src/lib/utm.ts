@@ -41,3 +41,35 @@ export function getUtm(): UtmData {
     return empty();
   }
 }
+
+// Where the visitor arrived from (saved by the script in the page head on each full page load).
+// Kept for 30 days; a visit from a search, social site or ad replaces an older one.
+export type VisitData = { referrer: string; landing_page: string; click_id: string };
+const VISIT_KEY = "crown_visit";
+
+export function getVisit(): VisitData {
+  const fallback = (): VisitData => {
+    if (typeof window === "undefined") return { referrer: "", landing_page: "", click_id: "" };
+    let external = "";
+    try {
+      if (document.referrer && new URL(document.referrer).host !== window.location.host) external = document.referrer;
+    } catch {
+      /* ignore */
+    }
+    return { referrer: external.slice(0, 300), landing_page: window.location.pathname.slice(0, 200), click_id: "" };
+  };
+  if (typeof window === "undefined") return fallback();
+  try {
+    const raw = window.localStorage.getItem(VISIT_KEY);
+    if (!raw) return fallback();
+    const saved = JSON.parse(raw);
+    if (!saved.savedAt || Date.now() - saved.savedAt > MAX_AGE_MS) return fallback();
+    return {
+      referrer: typeof saved.ref === "string" ? saved.ref : "",
+      landing_page: typeof saved.landing === "string" ? saved.landing : "",
+      click_id: typeof saved.click === "string" ? saved.click : "",
+    };
+  } catch {
+    return fallback();
+  }
+}
