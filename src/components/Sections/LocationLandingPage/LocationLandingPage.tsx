@@ -5,11 +5,11 @@ import EndCta from "@/components/Sections/EndCta/EndCta";
 
 export type LocationPageData = {
   title: string; description: string; intro: string;
-  services: { title: string; detail: string }[];
-  steps: { title: string; detail: string }[];
-  reasons: { title: string; detail: string }[];
-  errors: string[];
-  faqs: { question: string; answer: string }[];
+  services: ReadonlyArray<{ title: string; detail: string }>;
+  steps: ReadonlyArray<{ title: string; detail: string }>;
+  reasons: ReadonlyArray<{ title: string; detail: string }>;
+  errors: ReadonlyArray<string>;
+  faqs: ReadonlyArray<{ question: string; answer: string }>;
   formIntro: string;
 };
 
@@ -20,7 +20,6 @@ const grid: CSSProperties = { display: "grid", gridTemplateColumns: "repeat(auto
 const card: CSSProperties = { border: "1px solid #e5e7eb", borderRadius: "12px", padding: "22px", background: "#fff" };
 
 export default function LocationLandingPage({ data, slug }: { data: LocationPageData; slug: string }) {
-  const canonical = `/${slug}/`;
   return <>
     <HeroSection media={{ type: "image", src: "/images/home/home-hero-bg.webp", alt: "Crown Security Agencies security services" }}
       content={{ title: data.title, description: data.description, buttons: [
@@ -45,7 +44,7 @@ export default function LocationLandingPage({ data, slug }: { data: LocationPage
     <section style={section}><h2 style={heading}>Frequently asked questions</h2><div style={{ display: "grid", gap: 18 }}>{data.faqs.map(x => <article key={x.question} style={{ borderBottom: "1px solid #e5e7eb", paddingBottom: 16 }}>
       <h3 style={{ fontSize: "1.08rem", marginBottom: 8, color: "#171717" }}>{x.question}</h3><p style={{ ...para, marginBottom: 0 }}>{x.answer}</p>
     </article>)}</div></section>
-    <div id="location-site-survey"><LeadForm service={data.title} title={`Request a security site survey`} intro={data.formIntro} idPrefix={slug.replaceAll("-", "")} /></div>
+    <div id="location-site-survey"><LeadForm service={data.title} title="Request a security site survey" intro={data.formIntro} idPrefix={slug.replaceAll("-", "")} /></div>
     <EndCta />
   </>;
 }
