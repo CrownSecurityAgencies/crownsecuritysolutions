@@ -7,6 +7,7 @@ import Link from 'next/link';
 import Button, { ArrowIcon } from '@/components/UI/Button/Button';
 import { HeroSectionProps } from '@/types/hero';
 import styles from './HeroSection.module.scss';
+import HeroBackgroundVideo from './HeroBackgroundVideo';
 
 const HeroSection: React.FC<HeroSectionProps> = ({
   media,
@@ -23,11 +24,15 @@ const HeroSection: React.FC<HeroSectionProps> = ({
     : undefined;
 
   return (
-    <section className={`${styles.hero} ${className}`}>
+    <section
+      className={`${styles.hero} ${
+        media.type === 'image' && media.backgroundVideo ? styles.heroStacked : ''
+      } ${className}`}
+    >
 
       {/* Background Media */}
       <div className={styles.mediaWrapper}>
-        {media.type === 'image' && media.mobileSrc ? (
+        {media.type === 'image' && media.mobileSrc && !media.backgroundVideo ? (
           // Phones get a lighter portrait crop; desktop keeps the full-width image.
           <picture>
             <source
@@ -63,6 +68,9 @@ const HeroSection: React.FC<HeroSectionProps> = ({
             <source src={media.src} type="video/mp4" />
             Your browser does not support the video tag.
           </video>
+        )}
+        {media.type === 'image' && media.backgroundVideo && (
+          <HeroBackgroundVideo src={media.backgroundVideo} mobileSrc={media.backgroundVideoMobile} />
         )}
         {overlay.enabled && (
           <div className={styles.overlay} style={overlayStyle}></div>

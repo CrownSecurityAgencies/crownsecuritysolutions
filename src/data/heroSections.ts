@@ -6,6 +6,7 @@ export const homepageHero: HeroSectionProps = {
     type: "image",
     src: "/images/home/home-hero-guards-1920.webp",
     mobileSrc: "/images/home/home-hero-guards-mobile.webp",
+    backgroundVideo: "/videos/home-hero.mp4",
     alt: "Crown Security Agencies guards standing together",
   },
   content: {
