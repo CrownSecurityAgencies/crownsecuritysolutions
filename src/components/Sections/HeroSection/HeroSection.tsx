@@ -7,6 +7,7 @@ import Link from 'next/link';
 import Button, { ArrowIcon } from '@/components/UI/Button/Button';
 import { HeroSectionProps } from '@/types/hero';
 import styles from './HeroSection.module.scss';
+import HeroBackgroundVideo from './HeroBackgroundVideo';
 
 const HeroSection: React.FC<HeroSectionProps> = ({
   media,
@@ -63,6 +64,9 @@ const HeroSection: React.FC<HeroSectionProps> = ({
             <source src={media.src} type="video/mp4" />
             Your browser does not support the video tag.
           </video>
+        )}
+        {media.type === 'image' && media.backgroundVideo && (
+          <HeroBackgroundVideo src={media.backgroundVideo} />
         )}
         {overlay.enabled && (
           <div className={styles.overlay} style={overlayStyle}></div>

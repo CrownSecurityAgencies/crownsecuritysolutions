@@ -20,6 +20,8 @@ export interface HeroMedia {
   src: string;
   /** Optional lighter, portrait image used on phones (max-width 767px). */
   mobileSrc?: string;
+  /** Optional silent looping video shown over the image on larger screens (loads after the page). */
+  backgroundVideo?: string;
   alt?: string;
   poster?: string; // For video poster image
   videoProps?: {
