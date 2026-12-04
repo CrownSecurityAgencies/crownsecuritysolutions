@@ -36,6 +36,38 @@
   }
 }
 
+// Sound on/off button for the hero video (top-right of the hero, above the overlay).
+.soundToggle {
+  position: absolute;
+  top: clamp(5.5rem, 4.5rem + 2vw, 7rem);
+  right: clamp(1rem, 0.5rem + 2vw, 3rem);
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid rgba(211, 158, 41, 0.8);
+  border-radius: 999px;
+  background: rgba(5, 5, 5, 0.6);
+  color: #ffffff;
+  font-family: "Inter", sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+  transition: background-color 0.2s ease;
+
+  &:hover {
+    background: rgba(5, 5, 5, 0.85);
+  }
+
+  &:focus-visible {
+    outline: 2px solid #d39e29;
+    outline-offset: 3px;
+  }
+}
+
 .overlay {
   position: absolute;
   inset: 0;

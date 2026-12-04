@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { trackEvent } from '@/lib/analytics';
 import styles from './HeroSection.module.scss';
 
 interface HeroBackgroundVideoProps {
@@ -9,14 +10,18 @@ interface HeroBackgroundVideoProps {
   minWidth?: number;
 }
 
-// Silent looping background video that sits on top of the hero image.
-// The image shows straight away; the video only starts downloading once the page has
-// finished loading, then fades in when it is actually playing. If the screen is small,
-// the visitor prefers reduced motion, is saving data, or the video fails, the image stays.
+// Looping hero video that sits on top of the hero image.
+// - The image shows straight away; the video only starts downloading once the page has
+//   finished loading, then fades in when it is actually playing.
+// - Browsers only allow autoplay when muted, so it starts silent with a sound button.
+//   Turning sound on restarts the video from the beginning.
+// - If the hero scrolls out of view, sound is muted again.
+// - Small screens, reduced-motion and data-saver visitors keep the image.
 export default function HeroBackgroundVideo({ src, minWidth = 768 }: HeroBackgroundVideoProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [enabled, setEnabled] = useState(false);
   const [playing, setPlaying] = useState(false);
+  const [soundOn, setSoundOn] = useState(false);
 
   useEffect(() => {
     const wideEnough = window.matchMedia(`(min-width: ${minWidth}px)`).matches;
@@ -40,24 +45,73 @@ export default function HeroBackgroundVideo({ src, minWidth = 768 }: HeroBackgro
     video.play().catch(() => {
       /* autoplay blocked: keep showing the image */
     });
+
+    // Mute again when the hero is scrolled out of view.
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting && !video.muted) {
+          video.muted = true;
+          setSoundOn(false);
+        }
+      },
+      { threshold: 0.25 }
+    );
+    observer.observe(video);
+    return () => observer.disconnect();
   }, [enabled]);
+
+  const toggleSound = () => {
+    const video = videoRef.current;
+    if (!video) return;
+    if (video.muted) {
+      video.currentTime = 0;
+      video.muted = false;
+      video.play().catch(() => {});
+      setSoundOn(true);
+      trackEvent('hero_video_sound_on');
+    } else {
+      video.muted = true;
+      setSoundOn(false);
+    }
+  };
 
   if (!enabled) return null;
 
   return (
-    <video
-      ref={videoRef}
-      className={`${styles.media} ${styles.bgVideo} ${playing ? styles.bgVideoVisible : ''}`}
-      src={src}
-      muted
-      loop
-      playsInline
-      autoPlay
-      preload="auto"
-      aria-hidden="true"
-      tabIndex={-1}
-      disablePictureInPicture
-      onPlaying={() => setPlaying(true)}
-    />
+    <>
+      <video
+        ref={videoRef}
+        className={`${styles.media} ${styles.bgVideo} ${playing ? styles.bgVideoVisible : ''}`}
+        src={src}
+        muted
+        loop
+        playsInline
+        autoPlay
+        preload="auto"
+        aria-label="Crown Security Agencies services video"
+        disablePictureInPicture
+        onPlaying={() => setPlaying(true)}
+      />
+      {playing && (
+        <button
+          type="button"
+          className={styles.soundToggle}
+          onClick={toggleSound}
+          aria-pressed={soundOn}
+          aria-label={soundOn ? 'Mute video' : 'Play video with sound'}
+        >
+          {soundOn ? (
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+              <path fill="currentColor" d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z" />
+            </svg>
+          ) : (
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+              <path fill="currentColor" d="M16.5 12A4.5 4.5 0 0 0 14 7.97v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51A8.8 8.8 0 0 0 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3 3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06a8.99 8.99 0 0 0 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4 9.91 6.09 12 8.18V4z" />
+            </svg>
+          )}
+          <span>{soundOn ? 'Sound on' : 'Tap for sound'}</span>
+        </button>
+      )}
+    </>
   );
 }
