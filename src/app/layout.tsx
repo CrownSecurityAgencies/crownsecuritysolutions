@@ -83,10 +83,10 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
-        {/* Save ad UTM tags as soon as the page starts loading, before any click can leave the page. */}
+        {/* Save ad UTM tags and where the visitor came from (referrer) as soon as the page starts loading. */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{var p=new URLSearchParams(location.search),k=["utm_source","utm_medium","utm_campaign","utm_content","utm_id"];if(k.some(function(x){return p.get(x)})){var d={savedAt:Date.now()};k.forEach(function(x){d[x]=(p.get(x)||"").slice(0,120)});localStorage.setItem("crown_utm",JSON.stringify(d))}}catch(e){}`,
+            __html: `try{var p=new URLSearchParams(location.search),k=["utm_source","utm_medium","utm_campaign","utm_content","utm_id"];if(k.some(function(x){return p.get(x)})){var d={savedAt:Date.now()};k.forEach(function(x){d[x]=(p.get(x)||"").slice(0,120)});localStorage.setItem("crown_utm",JSON.stringify(d))}}catch(e){}try{var r=document.referrer,h="";try{h=r?new URL(r).host.replace(/^www\\./,""):""}catch(e){}var own=h&&h===location.host.replace(/^www\\./,""),q=new URLSearchParams(location.search),c="";["gclid","gbraid","wbraid","fbclid","li_fat_id","msclkid","ttclid"].forEach(function(x){if(!c&&q.get(x))c=x});var v=null;try{v=JSON.parse(localStorage.getItem("crown_visit")||"null")}catch(e){}if((r&&!own)||c||q.get("utm_source")||!v||!v.savedAt||Date.now()-v.savedAt>2592e6){localStorage.setItem("crown_visit",JSON.stringify({ref:own?"":r.slice(0,300),landing:location.pathname.slice(0,200),click:c,savedAt:Date.now()}))}}catch(e){}`,
           }}
         />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
