@@ -71,10 +71,33 @@ $muted: #4a4a4a;
   }
 }
 
+// Trademark mark after the company name (same style as the main site header).
+.tm {
+  font-size: 0.45em;
+  vertical-align: super;
+  margin-left: 1px;
+}
+
 .headerActions {
   display: flex;
   gap: 8px;
   flex: none;
+}
+
+// Narrowest phones (under 360px): icon-only Call/WhatsApp buttons so the company name has room.
+@media (max-width: 359px) {
+  .headerActions a span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  .headerActions a {
+    padding: 0 12px;
+  }
 }
 
 %headerBtn {
