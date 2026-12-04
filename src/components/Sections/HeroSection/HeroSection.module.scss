@@ -34,6 +34,14 @@
   .bgVideoVisible {
     opacity: 1;
   }
+
+  // Phones: the video file is tall (full widescreen frame at the top, blurred extension below),
+  // so fit it to the width and anchor it to the top; only blurred area is ever trimmed.
+  @media (max-width: 767px) {
+    .bgVideo {
+      object-position: center top;
+    }
+  }
 }
 
 // Sound on/off button for the hero video (top-right of the hero, above the overlay).
@@ -138,5 +146,16 @@
 
   .content--right & {
     justify-content: flex-end;
+  }
+}
+
+
+// Let taps pass through the hero text to the video sound button; links and buttons stay clickable.
+.container {
+  pointer-events: none;
+
+  a,
+  button {
+    pointer-events: auto;
   }
 }

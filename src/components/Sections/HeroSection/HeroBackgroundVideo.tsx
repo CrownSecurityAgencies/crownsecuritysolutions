@@ -16,7 +16,7 @@ interface HeroBackgroundVideoProps {
 // - Browsers only allow autoplay when muted, so it starts silent with a sound button.
 //   Turning sound on restarts the video from the beginning.
 // - If the hero scrolls out of view, sound is muted again.
-// - Phones get a lighter portrait-cropped file that fills the hero like the desktop video.
+// - Phones get a tall file: the full widescreen frame on top of a blurred extension, so nothing is cut.
 // - Reduced-motion and data-saver visitors keep the image.
 export default function HeroBackgroundVideo({ src, mobileSrc }: HeroBackgroundVideoProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
