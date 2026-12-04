@@ -35,13 +35,6 @@
     opacity: 1;
   }
 
-  // Phones: the video file is tall (full widescreen frame at the top, blurred extension below),
-  // so fit it to the width and anchor it to the top; only blurred area is ever trimmed.
-  @media (max-width: 767px) {
-    .bgVideo {
-      object-position: center top;
-    }
-  }
 }
 
 // Sound on/off button for the hero video (top-right of the hero, above the overlay).
@@ -76,14 +69,52 @@
   }
 }
 
-// Phones: sound button at the top right, just under the header.
+// Phones with a hero video: the full widescreen video sits on top (nothing cropped),
+// and the heading, text and button sit in their own dark section underneath.
 @media (max-width: 767px) {
-  .soundToggle {
-    top: 80px;
-    right: 16px;
-    min-height: 40px;
-    padding: 0 14px;
-    font-size: 13px;
+  .heroStacked {
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    background: #050505;
+
+    .mediaWrapper {
+      position: relative;
+      inset: auto;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #050505;
+    }
+
+    .overlay {
+      display: none;
+    }
+
+    .container {
+      padding: 28px 0 40px;
+      gap: 28px;
+    }
+
+    .title,
+    .description {
+      text-shadow: none;
+    }
+
+    .soundToggle {
+      // top corner keeps it clear of the video's captions at the bottom
+      top: 10px;
+      right: 10px;
+      gap: 6px;
+      min-height: 32px;
+      padding: 0 10px;
+      font-size: 12px;
+
+      svg {
+        width: 16px;
+        height: 16px;
+      }
+    }
   }
 }
 

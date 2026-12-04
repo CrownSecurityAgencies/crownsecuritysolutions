@@ -24,11 +24,15 @@ const HeroSection: React.FC<HeroSectionProps> = ({
     : undefined;
 
   return (
-    <section className={`${styles.hero} ${className}`}>
+    <section
+      className={`${styles.hero} ${
+        media.type === 'image' && media.backgroundVideo ? styles.heroStacked : ''
+      } ${className}`}
+    >
 
       {/* Background Media */}
       <div className={styles.mediaWrapper}>
-        {media.type === 'image' && media.mobileSrc ? (
+        {media.type === 'image' && media.mobileSrc && !media.backgroundVideo ? (
           // Phones get a lighter portrait crop; desktop keeps the full-width image.
           <picture>
             <source
