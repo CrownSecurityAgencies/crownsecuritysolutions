@@ -66,7 +66,7 @@ const HeroSection: React.FC<HeroSectionProps> = ({
           </video>
         )}
         {media.type === 'image' && media.backgroundVideo && (
-          <HeroBackgroundVideo src={media.backgroundVideo} />
+          <HeroBackgroundVideo src={media.backgroundVideo} mobileSrc={media.backgroundVideoMobile} />
         )}
         {overlay.enabled && (
           <div className={styles.overlay} style={overlayStyle}></div>

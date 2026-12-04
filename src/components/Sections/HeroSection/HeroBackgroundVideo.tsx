@@ -6,8 +6,8 @@ import styles from './HeroSection.module.scss';
 
 interface HeroBackgroundVideoProps {
   src: string;
-  /** Only play on screens at least this wide; phones keep the hero image. */
-  minWidth?: number;
+  /** Lighter file for phones (below 768px). Falls back to src. */
+  mobileSrc?: string;
 }
 
 // Looping hero video that sits on top of the hero image.
@@ -16,18 +16,20 @@ interface HeroBackgroundVideoProps {
 // - Browsers only allow autoplay when muted, so it starts silent with a sound button.
 //   Turning sound on restarts the video from the beginning.
 // - If the hero scrolls out of view, sound is muted again.
-// - Small screens, reduced-motion and data-saver visitors keep the image.
-export default function HeroBackgroundVideo({ src, minWidth = 768 }: HeroBackgroundVideoProps) {
+// - Phones get a lighter portrait-cropped file that fills the hero like the desktop video.
+// - Reduced-motion and data-saver visitors keep the image.
+export default function HeroBackgroundVideo({ src, mobileSrc }: HeroBackgroundVideoProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [enabled, setEnabled] = useState(false);
   const [playing, setPlaying] = useState(false);
   const [soundOn, setSoundOn] = useState(false);
+  const [isPhone, setIsPhone] = useState(false);
 
   useEffect(() => {
-    const wideEnough = window.matchMedia(`(min-width: ${minWidth}px)`).matches;
+    setIsPhone(window.matchMedia('(max-width: 767px)').matches);
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
-    if (!wideEnough || reducedMotion || saveData) return;
+    if (reducedMotion || saveData) return;
 
     const start = () => setEnabled(true);
     if (document.readyState === 'complete') {
@@ -36,7 +38,7 @@ export default function HeroBackgroundVideo({ src, minWidth = 768 }: HeroBackgro
     }
     window.addEventListener('load', start, { once: true });
     return () => window.removeEventListener('load', start);
-  }, [minWidth]);
+  }, []);
 
   useEffect(() => {
     const video = videoRef.current;
@@ -82,7 +84,7 @@ export default function HeroBackgroundVideo({ src, minWidth = 768 }: HeroBackgro
       <video
         ref={videoRef}
         className={`${styles.media} ${styles.bgVideo} ${playing ? styles.bgVideoVisible : ''}`}
-        src={src}
+        src={isPhone && mobileSrc ? mobileSrc : src}
         muted
         loop
         playsInline

@@ -22,6 +22,8 @@ export interface HeroMedia {
   mobileSrc?: string;
   /** Optional silent looping video shown over the image on larger screens (loads after the page). */
   backgroundVideo?: string;
+  /** Lighter version of backgroundVideo for phones. */
+  backgroundVideoMobile?: string;
   alt?: string;
   poster?: string; // For video poster image
   videoProps?: {
