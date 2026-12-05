@@ -22,6 +22,19 @@ const Footer: React.FC = () => {
     [...serviceLinks.slice(11)],
   ];
 
+  // Standalone city landing pages, listed one per line for discoverability.
+  const locationLinks = [
+    { label: "Security Services in Thane", href: "/security-services-in-thane/" },
+    { label: "Security Services in Bhiwandi", href: "/security-services-in-bhiwandi/" },
+    { label: "Security Services in Panvel", href: "/security-services-in-panvel/" },
+    { label: "Security Guard in Dombivli", href: "/security-guard-in-dombivli/" },
+    { label: "Security Guard in Vasai-Virar", href: "/security-guard-in-vasai-virar/" },
+    { label: "Security Services in Kalyan", href: "/security-services-in-kalyan/" },
+    { label: "Security Services in Mira Bhayandar", href: "/security-services-in-mira-bhayandar/" },
+    { label: "Security Services in Navi Mumbai", href: "/security-services-in-navi-mumbai/" },
+    { label: "Security Services in Palghar", href: "/security-services-in-palghar/" },
+  ];
+
   const legalLinks = [
     { label: "Terms & Conditions", href: "/terms-and-conditions" },
     { label: "Privacy Policy", href: "/privacy-policy" },
@@ -125,6 +138,19 @@ const Footer: React.FC = () => {
                     </ul>
                   ))}
                 </div>
+              </div>
+
+              <div className={styles.column}>
+                <h4 className={styles.heading}>Locations</h4>
+                <ul className={styles.linkList}>
+                  {locationLinks.map((item) => (
+                    <li key={item.href}>
+                      <Link href={item.href} className={styles.link}>
+                        {item.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
               </div>
 
               <div className={styles.column}>
