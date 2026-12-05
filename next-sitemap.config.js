@@ -4,6 +4,17 @@ module.exports = {
   generateRobotsTxt: true,
   sitemapSize: 7000,
   exclude: ['/_next/*', '/api/*', '/thank-you', '/thank-you/', '/security-assessment', '/security-assessment/'],
+  additionalPaths: async () => [
+    { loc: '/security-services-in-thane/', changefreq: 'monthly', priority: 0.8 },
+    { loc: '/security-services-in-bhiwandi/', changefreq: 'monthly', priority: 0.8 },
+    { loc: '/security-services-in-panvel/', changefreq: 'monthly', priority: 0.8 },
+    { loc: '/security-guard-in-dombivli/', changefreq: 'monthly', priority: 0.8 },
+    { loc: '/security-guard-in-vasai-virar/', changefreq: 'monthly', priority: 0.8 },
+    { loc: '/security-services-in-kalyan/', changefreq: 'monthly', priority: 0.8 },
+    { loc: '/security-services-in-mira-bhayandar/', changefreq: 'monthly', priority: 0.8 },
+    { loc: '/security-services-in-navi-mumbai/', changefreq: 'monthly', priority: 0.8 },
+    { loc: '/security-services-in-palghar/', changefreq: 'monthly', priority: 0.8 },
+  ],
   robotsTxtOptions: {
     policies: [
       {
