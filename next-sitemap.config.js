@@ -14,6 +14,7 @@ module.exports = {
     { loc: '/security-services-in-mira-bhayandar/', changefreq: 'monthly', priority: 0.8 },
     { loc: '/security-services-in-navi-mumbai/', changefreq: 'monthly', priority: 0.8 },
     { loc: '/security-services-in-palghar/', changefreq: 'monthly', priority: 0.8 },
+    { loc: '/blog/', changefreq: 'weekly', priority: 0.7 },
   ],
   robotsTxtOptions: {
     policies: [
