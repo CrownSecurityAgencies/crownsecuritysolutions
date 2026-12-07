@@ -10,6 +10,7 @@ const Footer: React.FC = () => {
   const quickLinks = [
     ...navigationItems,
     { label: "Contact Us", href: "/contact-us" },
+    { label: "Blog", href: "/blog/" },
   ];
 
   // Add all service links from the services data
