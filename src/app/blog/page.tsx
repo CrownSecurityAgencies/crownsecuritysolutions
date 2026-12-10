@@ -1,107 +1,94 @@
+import Image from "next/image";
 import Link from "next/link";
 
 export const metadata = {
-  title: "Security Insights & Guides",
+  title: "Security Blog & Guides | Crown Security Agencies",
   description:
-    "Explore practical security insights from Crown Security Agencies, including security planning, guard management, risk awareness and choosing a security partner.",
+    "Read practical security guides for facility managers and businesses, covering office risk assessments, access control, industrial security and guard management.",
+  keywords: ["security blog", "office security guides", "corporate security", "security risk assessment"],
   alternates: { canonical: "/blog/" },
   openGraph: {
     type: "website",
-    title: "Security Insights & Guides | Crown Security Agencies",
+    title: "Security Blog & Guides | Crown Security Agencies",
     description:
-      "Practical guidance on security planning, guard management, risk awareness and choosing a security partner.",
+      "Practical guidance on office security, risk assessments, access control and security planning.",
     url: "/blog/",
+    images: [{ url: "/images/landing/corporate.webp", alt: "Corporate office security" }],
   },
   robots: { index: true, follow: true },
 };
 
-const topics = [
-  {
-    title: "Security planning",
-    description:
-      "Understand site surveys, risk awareness, access control and practical ways to plan protection for your premises.",
-  },
-  {
-    title: "People and guard management",
-    description:
-      "Guidance on guard selection, verification, training, supervision, shift planning and reporting.",
-  },
-  {
-    title: "Choosing a security partner",
-    description:
-      "Learn what to check when reviewing agency credentials, service proposals, contracts and ongoing support.",
-  },
-];
-
 export default function BlogPage() {
   return (
-    <div style={{ color: "#171717" }}>
-      <section
-        style={{
-          background: "linear-gradient(115deg, #101820 0%, #263746 100%)",
-          color: "#fff",
-          padding: "clamp(76px, 10vw, 132px) 24px",
-        }}
-      >
+    <main style={{ color: "#17212b", background: "#fff" }}>
+      <header style={{ background: "linear-gradient(115deg, #101820 0%, #263746 100%)", color: "#fff", padding: "clamp(72px, 10vw, 124px) 24px" }}>
         <div style={{ maxWidth: 1160, margin: "0 auto" }}>
-          <p style={{ color: "#f05a60", fontWeight: 700, letterSpacing: 2, textTransform: "uppercase", marginBottom: 14 }}>
-            Crown Security Agencies
-          </p>
-          <h1 style={{ fontSize: "clamp(2.5rem, 6vw, 4.5rem)", lineHeight: 1.08, maxWidth: 850, margin: "0 0 22px" }}>
-            Security insights and practical guides
-          </h1>
-          <p style={{ fontSize: "clamp(1.05rem, 2vw, 1.25rem)", lineHeight: 1.75, maxWidth: 760, color: "#e5e7eb", margin: 0 }}>
-            Clear, useful guidance to help businesses, property managers and
-            communities make informed security decisions.
+          <p style={{ color: "#e3bd4b", fontWeight: 700, letterSpacing: 2, textTransform: "uppercase", margin: "0 0 14px" }}>Crown Security Agencies</p>
+          <h1 style={{ fontSize: "clamp(2.4rem, 6vw, 4.2rem)", lineHeight: 1.08, maxWidth: 850, margin: "0 0 20px" }}>Security Insights, Articles & Practical Guides</h1>
+          <p style={{ fontSize: "1.15rem", lineHeight: 1.8, maxWidth: 760, color: "#e5e7eb", margin: 0 }}>
+            Explore useful guidance to help facility managers and businesses assess risks, strengthen security processes and make informed decisions.
           </p>
         </div>
-      </section>
+      </header>
 
-      <section style={{ maxWidth: 1160, margin: "0 auto", padding: "68px 24px 76px" }}>
-        <div style={{ maxWidth: 780, marginBottom: 34 }}>
-          <h2 style={{ fontSize: "clamp(1.8rem, 3vw, 2.5rem)", lineHeight: 1.2, margin: "0 0 14px" }}>
-            Explore our security topics
-          </h2>
-          <p style={{ color: "#4b5563", lineHeight: 1.8, margin: 0 }}>
-            Our articles are being organised into practical topics. Check back
-            for new guidance and updates from our team.
-          </p>
+      <section style={{ maxWidth: 1160, margin: "0 auto", padding: "64px 24px 82px" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "end", gap: 18, flexWrap: "wrap", marginBottom: 28 }}>
+          <div>
+            <p style={{ color: "#9a7412", fontWeight: 700, textTransform: "uppercase", letterSpacing: 1.2, margin: "0 0 8px" }}>Featured article</p>
+            <h2 style={{ fontSize: "clamp(1.8rem, 3vw, 2.5rem)", margin: 0 }}>Latest security guide</h2>
+          </div>
+          <span style={{ color: "#68727c" }}>Facility Management</span>
         </div>
 
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 20 }}>
-          <article style={{ border: "1px solid #e5e7eb", borderRadius: 14, padding: 26, background: "#fff" }}>
-            <p style={{ color: "#9a7412", fontWeight: 700, fontSize: ".82rem", letterSpacing: 1, textTransform: "uppercase", margin: "0 0 12px" }}>Facility Management</p>
-            <h3 style={{ fontSize: "1.35rem", lineHeight: 1.35, margin: "0 0 12px" }}>
+        <article style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 340px), 1fr))", border: "1px solid #e5e7eb", borderRadius: 16, overflow: "hidden", background: "#fff", boxShadow: "0 12px 34px rgba(16,24,32,.07)" }}>
+          <Link href="/blog/corporate-office-security-risk-assessment/" aria-label="Read Corporate Office Security Risk Assessment guide" style={{ display: "block", position: "relative", minHeight: 280 }}>
+            <Image src="/images/landing/corporate.webp" alt="Corporate office security and facility management" fill sizes="(max-width: 800px) 100vw, 50vw" style={{ objectFit: "cover" }} />
+          </Link>
+          <div style={{ padding: "clamp(24px, 4vw, 42px)", alignSelf: "center" }}>
+            <p style={{ color: "#9a7412", fontWeight: 700, textTransform: "uppercase", letterSpacing: 1, fontSize: ".82rem", margin: "0 0 12px" }}>Office Security • Risk Assessment</p>
+            <h3 style={{ fontSize: "clamp(1.45rem, 3vw, 2rem)", lineHeight: 1.25, margin: "0 0 14px" }}>
               <Link href="/blog/corporate-office-security-risk-assessment/" style={{ color: "#17212b", textDecoration: "none" }}>
                 Corporate Office Security Risk Assessment: A Complete Guide for Facility Managers
               </Link>
             </h3>
-            <p style={{ color: "#4b5563", lineHeight: 1.75, margin: "0 0 18px" }}>
-              Learn how to identify office security vulnerabilities, improve visitor and employee access control, review CCTV and plan guard deployment.
+            <p style={{ color: "#4b5563", lineHeight: 1.8, margin: "0 0 22px" }}>
+              Learn how to identify office security vulnerabilities, improve visitor management and employee access control, review CCTV, plan guard deployment and use a practical office security audit checklist.
             </p>
-            <Link href="/blog/corporate-office-security-risk-assessment/" style={{ color: "#9a7412", fontWeight: 700, textDecoration: "underline", textUnderlineOffset: 3 }}>
-              Read the guide →
+            <Link href="/blog/corporate-office-security-risk-assessment/" style={{ display: "inline-block", background: "#c5a12e", color: "#111827", padding: "12px 20px", borderRadius: 6, fontWeight: 700, textDecoration: "none" }}>
+              Read the full guide →
             </Link>
-          </article>
-          {topics.map((topic) => (
-            <article key={topic.title} style={{ border: "1px solid #e5e7eb", borderRadius: 14, padding: 26, background: "#fff" }}>
-              <h3 style={{ fontSize: "1.25rem", margin: "0 0 12px" }}>{topic.title}</h3>
-              <p style={{ color: "#4b5563", lineHeight: 1.75, margin: 0 }}>{topic.description}</p>
-            </article>
-          ))}
-        </div>
+          </div>
+        </article>
 
-        <div style={{ marginTop: 54, padding: "30px", borderRadius: 14, background: "#f5f6f7" }}>
-          <h2 style={{ fontSize: "1.5rem", margin: "0 0 10px" }}>Need help planning security for your premises?</h2>
+        <section style={{ marginTop: 56 }}>
+          <h2 style={{ fontSize: "1.8rem", margin: "0 0 12px" }}>Explore security topics</h2>
+          <p style={{ color: "#4b5563", lineHeight: 1.8, maxWidth: 760, margin: "0 0 24px" }}>
+            Our guides focus on practical security planning for offices, industrial premises and business facilities.
+          </p>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 18 }}>
+            {[
+              { title: "Office & Corporate Security", text: "Risk assessments, visitor management, access control and office security audits." },
+              { title: "Industrial Security", text: "Gate-pass checks, vehicle movement, perimeter patrols and site protection." },
+              { title: "Guard Management", text: "Guard deployment, supervision, training, shift planning and incident reporting." },
+            ].map((item) => (
+              <div key={item.title} style={{ padding: 24, border: "1px solid #e5e7eb", borderRadius: 12, background: "#fafafa" }}>
+                <h3 style={{ margin: "0 0 10px", fontSize: "1.15rem" }}>{item.title}</h3>
+                <p style={{ color: "#4b5563", lineHeight: 1.7, margin: 0 }}>{item.text}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section style={{ marginTop: 56, padding: 30, borderRadius: 14, background: "#f5f6f7" }}>
+          <h2 style={{ fontSize: "1.55rem", margin: "0 0 10px" }}>Need help planning security for your premises?</h2>
           <p style={{ color: "#4b5563", lineHeight: 1.7, margin: "0 0 18px" }}>
-            Speak with Crown Security Agencies about your site, people and
-            operational requirements.
+            Speak with Crown Security Agencies about your site, people and operational requirements.
           </p>
           <Link href="/contact-us/" style={{ display: "inline-block", background: "#e5282f", color: "#fff", padding: "12px 20px", borderRadius: 6, textDecoration: "none", fontWeight: 700 }}>
             Contact our team
           </Link>
-        </div>
+        </section>
       </section>
-    </div>
+    </main>
   );
 }
