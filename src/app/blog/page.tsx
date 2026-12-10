@@ -68,7 +68,21 @@ export default function BlogPage() {
           </p>
         </div>
 
-        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: 20 }}>
+        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 20 }}>
+          <article style={{ border: "1px solid #e5e7eb", borderRadius: 14, padding: 26, background: "#fff" }}>
+            <p style={{ color: "#9a7412", fontWeight: 700, fontSize: ".82rem", letterSpacing: 1, textTransform: "uppercase", margin: "0 0 12px" }}>Facility Management</p>
+            <h3 style={{ fontSize: "1.35rem", lineHeight: 1.35, margin: "0 0 12px" }}>
+              <Link href="/blog/corporate-office-security-risk-assessment/" style={{ color: "#17212b", textDecoration: "none" }}>
+                Corporate Office Security Risk Assessment: A Complete Guide for Facility Managers
+              </Link>
+            </h3>
+            <p style={{ color: "#4b5563", lineHeight: 1.75, margin: "0 0 18px" }}>
+              Learn how to identify office security vulnerabilities, improve visitor and employee access control, review CCTV and plan guard deployment.
+            </p>
+            <Link href="/blog/corporate-office-security-risk-assessment/" style={{ color: "#9a7412", fontWeight: 700, textDecoration: "underline", textUnderlineOffset: 3 }}>
+              Read the guide →
+            </Link>
+          </article>
           {topics.map((topic) => (
             <article key={topic.title} style={{ border: "1px solid #e5e7eb", borderRadius: 14, padding: 26, background: "#fff" }}>
               <h3 style={{ fontSize: "1.25rem", margin: "0 0 12px" }}>{topic.title}</h3>
