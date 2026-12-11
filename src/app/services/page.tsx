@@ -11,13 +11,13 @@ import EndCta from '@/components/Sections/EndCta/EndCta';
 export const revalidate = 3600;
 
 export const metadata = {
-  title: "Security Services",
+  title: "Security Services in India | Crown Security Agencies",
   alternates: {
     canonical: "/services",
   },
   openGraph: {
-    title: "Security Services | Crown Security Agencies",
-    description: "Explore Crown Security Agencies' full range of security services, including corporate, industrial, residential, logistics, and event security.",
+    title: "Security Services in India | Crown Security Agencies",
+    description: "Explore Crown Security Agencies's range of security services: corporate, industrial, logistics, residential, event, VIP, CCTV and more. PSARA licensed.",
     url: "/services",
     images: [
       {
@@ -29,8 +29,8 @@ export const metadata = {
     ],
   },
   twitter: {
-    title: "Security Services | Crown Security Agencies",
-    description: "Explore Crown Security Agencies' full range of security services, including corporate, industrial, residential, logistics, and event security.",
+    title: "Security Services in India | Crown Security Agencies",
+    description: "Explore Crown Security Agencies's range of security services: corporate, industrial, logistics, residential, event, VIP, CCTV and more. PSARA licensed.",
     images: ["/images/services/Corporate Park Security Services/1.webp"],
   },
   robots: {
