@@ -5,7 +5,7 @@ export const revalidate = 3600;
 
 const title = "Security Services in Palghar | Crown Security Agencies";
 const description =
-  "Explore security services in Palghar for residential, commercial and industrial properties, including event, night patrol and supervised guarding.";
+  "Security services in Palghar for factories, warehouses and industrial estates. PSARA-licensed, police-verified guards with 24×7 support. Enquire now.";
 
 export const metadata: Metadata = {
   title,
