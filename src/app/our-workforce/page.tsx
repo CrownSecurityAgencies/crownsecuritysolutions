@@ -17,15 +17,15 @@ import EndCta from '@/components/Sections/EndCta/EndCta';
 export const revalidate = 3600;
 
 export const metadata = {
-  title: "Our Workforce",
-  description: "Meet our trained and certified security workforce dedicated to maintaining safety, professionalism, and operational excellence.",
+  title: "Our Workforce: Trained Security Guards | Crown Security Agencies",
+  description: "Meet Crown's police-verified, medically fit and PSARA-trained security workforce, supervised by field officers and backed by a 24×7 control room.",
   keywords: ["security workforce", "trained security personnel", "certified security guards", "security team", "professional security"],
   alternates: {
     canonical: "/our-workforce",
   },
   openGraph: {
-    title: "Our Workforce | Crown Security Agencies",
-    description: "Meet our trained and certified security workforce dedicated to maintaining safety, professionalism, and operational excellence.",
+    title: "Our Workforce: Trained Security Guards | Crown Security Agencies",
+    description: "Meet Crown's police-verified, medically fit and PSARA-trained security workforce, supervised by field officers and backed by a 24×7 control room.",
     url: "/our-workforce",
     images: [
       {
@@ -37,8 +37,8 @@ export const metadata = {
     ],
   },
   twitter: {
-    title: "Our Workforce | Crown Security Agencies",
-    description: "Meet our trained and certified security workforce dedicated to maintaining safety, professionalism, and operational excellence.",
+    title: "Our Workforce: Trained Security Guards | Crown Security Agencies",
+    description: "Meet Crown's police-verified, medically fit and PSARA-trained security workforce, supervised by field officers and backed by a 24×7 control room.",
     images: ["/images/our-workforce-hero-bg.webp"],
   },
   robots: {
