@@ -10,7 +10,7 @@ const pageUrl = "/security-services-in-thane/";
 export const metadata = {
   title: "Security Services in Thane | Crown Security Agencies",
   description:
-    "Crown Security Agencies provides security services in Thane for offices, factories, warehouses, housing societies, schools and events. Request a site survey.",
+    "PSARA-licensed security services in Thane from Crown Security Agencies. Police-verified guards, 24×7 control room and free site review. Call today.",
   keywords: [
     "security services in Thane",
     "security agency in Thane",
@@ -23,7 +23,7 @@ export const metadata = {
   openGraph: {
     title: "Security Services in Thane | Crown Security Agencies",
     description:
-      "Security staffing, management and technology for commercial, industrial, residential and event sites in Thane.",
+      "PSARA-licensed security services in Thane from Crown Security Agencies. Police-verified guards, 24×7 control room and free site review. Call today.",
     url: pageUrl,
     type: "website",
     images: [
@@ -39,7 +39,7 @@ export const metadata = {
     card: "summary_large_image",
     title: "Security Services in Thane | Crown Security Agencies",
     description:
-      "Security staffing, management and technology for sites across Thane.",
+      "PSARA-licensed security services in Thane from Crown Security Agencies. Police-verified guards, 24×7 control room and free site review. Call today.",
     images: ["/images/home/home-hero-bg.webp"],
   },
   robots: { index: true, follow: true },
