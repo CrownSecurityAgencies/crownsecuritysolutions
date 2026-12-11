@@ -20,15 +20,15 @@ import LeadForm from '@/components/Sections/LeadForm/LeadForm';
 export const revalidate = 3600;
 
 export const metadata = {
-  title: "Security Services in India",
-  description: "Crown Security Agencies provides reliable corporate, industrial, residential, and event security services with trained professionals and 24/7 support.",
+  title: "Security Services in India | Crown Security Agencies",
+  description: "Crown Security Agencies: PSARA-licensed corporate, industrial, residential and event security with police-verified guards and a 24×7 control room.",
   keywords: ["security services", "corporate security", "industrial security", "residential security", "event security", "security solutions India", "professional security services"],
   alternates: {
     canonical: "/",
   },
   openGraph: {
     title: "Security Services in India | Crown Security Agencies",
-    description: "Crown Security Agencies provides reliable corporate, industrial, residential, and event security services with trained professionals and 24/7 support.",
+    description: "Crown Security Agencies: PSARA-licensed corporate, industrial, residential and event security with police-verified guards and a 24×7 control room.",
     url: "/",
     images: [
       {
@@ -41,7 +41,7 @@ export const metadata = {
   },
   twitter: {
     title: "Security Services in India | Crown Security Agencies",
-    description: "Crown Security Agencies provides reliable corporate, industrial, residential, and event security services with trained professionals and 24/7 support.",
+    description: "Crown Security Agencies: PSARA-licensed corporate, industrial, residential and event security with police-verified guards and a 24×7 control room.",
     images: ["/images/home/home-hero-guards.webp"],
   },
   robots: {
