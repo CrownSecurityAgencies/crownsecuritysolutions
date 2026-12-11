@@ -10,15 +10,15 @@ import styles from './page.module.scss';
 export const revalidate = 3600;
 
 export const metadata = {
-  title: "Our Security Process",
-  description: "Discover Crown Security Agencies' structured security process, from risk assessment to deployment, ensuring safety and compliance.",
+  title: "Our Security Deployment Process | Crown Security Agencies",
+  description: "See how Crown deploys guards in 9 steps: site survey, proposal, PSARA-compliant contracts, training, deployment, monitoring and audits.",
   keywords: ["security process", "security services", "risk assessment", "security deployment", "security compliance", "professional security"],
   alternates: {
     canonical: "/our-process",
   },
   openGraph: {
-    title: "Our Security Process | Crown Security Agencies",
-    description: "Discover Crown Security Agencies' structured security process, from risk assessment to deployment, ensuring safety and compliance.",
+    title: "Our Security Deployment Process | Crown Security Agencies",
+    description: "See how Crown deploys guards in 9 steps: site survey, proposal, PSARA-compliant contracts, training, deployment, monitoring and audits.",
     url: "/our-process",
     images: [
       {
@@ -30,8 +30,8 @@ export const metadata = {
     ],
   },
   twitter: {
-    title: "Our Security Process | Crown Security Agencies",
-    description: "Discover Crown Security Agencies' structured security process, from risk assessment to deployment, ensuring safety and compliance.",
+    title: "Our Security Deployment Process | Crown Security Agencies",
+    description: "See how Crown deploys guards in 9 steps: site survey, proposal, PSARA-compliant contracts, training, deployment, monitoring and audits.",
     images: ["/images/our-process-hero-bg.webp"],
   },
   robots: {
