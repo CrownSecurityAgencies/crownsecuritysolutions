@@ -4,10 +4,10 @@ import LocationLandingPage from "@/components/Sections/LocationLandingPage/Locat
 export const revalidate = 3600;
 export const metadata: Metadata = {
  title: "Security Services in Bhiwandi | Crown Security Agencies",
- description: "Crown Security Agencies helps businesses in Bhiwandi plan security for factories, godowns, warehouses, housing societies, offices and events.",
+ description: "Security services in Bhiwandi for warehouses and industrial sites. Trained, police-verified guards with 24×7 support. Get a free site review.",
  alternates: { canonical: "/security-services-in-bhiwandi/" },
- openGraph: { title: "Security Services in Bhiwandi | Crown Security Agencies", description: "Crown Security Agencies helps businesses in Bhiwandi plan security for factories, godowns, warehouses, housing societies, offices and events.", url: "/security-services-in-bhiwandi/", type: "website", images: [{ url: "/images/home/home-hero-bg.webp", width: 1200, height: 630, alt: "Crown Security Agencies" }] },
- twitter: { card: "summary_large_image", title: "Security Services in Bhiwandi | Crown Security Agencies", description: "Crown Security Agencies helps businesses in Bhiwandi plan security for factories, godowns, warehouses, housing societies, offices and events.", images: ["/images/home/home-hero-bg.webp"] },
+ openGraph: { title: "Security Services in Bhiwandi | Crown Security Agencies", description: "Security services in Bhiwandi for warehouses and industrial sites. Trained, police-verified guards with 24×7 support. Get a free site review.", url: "/security-services-in-bhiwandi/", type: "website", images: [{ url: "/images/home/home-hero-bg.webp", width: 1200, height: 630, alt: "Crown Security Agencies" }] },
+ twitter: { card: "summary_large_image", title: "Security Services in Bhiwandi | Crown Security Agencies", description: "Security services in Bhiwandi for warehouses and industrial sites. Trained, police-verified guards with 24×7 support. Get a free site review.", images: ["/images/home/home-hero-bg.webp"] },
  robots: { index: true, follow: true }
 };
 
