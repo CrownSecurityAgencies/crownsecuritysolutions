@@ -2,16 +2,16 @@ import Image from "next/image";
 import Link from "next/link";
 
 export const metadata = {
-  title: "Security Blog & Guides | Crown Security Agencies",
+  title: "Security Industry Blog & Safety Tips | Crown Security Agencies",
   description:
-    "Read practical security guides for facility managers and businesses, covering office risk assessments, access control, industrial security and guard management.",
+    "Read security insights, guard management tips and safety guidance from Crown Security Agencies, India's PSARA-licensed partner since 1997.",
   keywords: ["security blog", "office security guides", "corporate security", "security risk assessment"],
   alternates: { canonical: "/blog/" },
   openGraph: {
     type: "website",
-    title: "Security Blog & Guides | Crown Security Agencies",
+    title: "Security Industry Blog & Safety Tips | Crown Security Agencies",
     description:
-      "Practical guidance on office security, risk assessments, access control and security planning.",
+      "Read security insights, guard management tips and safety guidance from Crown Security Agencies, India's PSARA-licensed partner since 1997.",
     url: "/blog/",
     images: [{ url: "/images/landing/corporate.webp", alt: "Corporate office security" }],
   },
