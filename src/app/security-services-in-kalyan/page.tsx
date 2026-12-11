@@ -4,10 +4,10 @@ import LocationLandingPage from "@/components/Sections/LocationLandingPage/Locat
 export const revalidate = 3600;
 export const metadata: Metadata = {
  title: "Security Services in Kalyan | Crown Security Agencies",
- description: "Security services in Kalyan for housing societies, factories, offices, warehouses, retail properties and events. Learn how to assess guards and agencies.",
+ description: "Security services in Kalyan for corporate, industrial and residential sites. Trained, police-verified guards with a 24×7 control room.",
  alternates: { canonical: "/security-services-in-kalyan/" },
- openGraph: { title: "Security Services in Kalyan | Crown Security Agencies", description: "Security services in Kalyan for housing societies, factories, offices, warehouses, retail properties and events. Learn how to assess guards and agencies.", url: "/security-services-in-kalyan/", type: "website", images: [{ url: "/images/home/home-hero-bg.webp", width: 1200, height: 630, alt: "Crown Security Agencies" }] },
- twitter: { card: "summary_large_image", title: "Security Services in Kalyan | Crown Security Agencies", description: "Security services in Kalyan for housing societies, factories, offices, warehouses, retail properties and events. Learn how to assess guards and agencies.", images: ["/images/home/home-hero-bg.webp"] },
+ openGraph: { title: "Security Services in Kalyan | Crown Security Agencies", description: "Security services in Kalyan for corporate, industrial and residential sites. Trained, police-verified guards with a 24×7 control room.", url: "/security-services-in-kalyan/", type: "website", images: [{ url: "/images/home/home-hero-bg.webp", width: 1200, height: 630, alt: "Crown Security Agencies" }] },
+ twitter: { card: "summary_large_image", title: "Security Services in Kalyan | Crown Security Agencies", description: "Security services in Kalyan for corporate, industrial and residential sites. Trained, police-verified guards with a 24×7 control room.", images: ["/images/home/home-hero-bg.webp"] },
  robots: { index: true, follow: true }
 };
 
