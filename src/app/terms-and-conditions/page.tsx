@@ -5,15 +5,15 @@ import styles from '@/styles/legal-page.module.scss';
 export const revalidate = 86400;
 
 export const metadata = {
-  title: "Terms & Conditions",
-  description: "Read the terms and conditions governing the use of Crown Security Agencies' website, services, and legal policies.",
+  title: "Terms & Conditions | Crown Security Agencies",
+  description: "Read the terms and conditions for using the Crown Security Agencies website and engaging our security services.",
   keywords: ["terms and conditions", "legal policies", "security services terms", "website terms", "service agreements"],
   alternates: {
     canonical: "/terms-and-conditions",
   },
   openGraph: {
     title: "Terms & Conditions | Crown Security Agencies",
-    description: "Read the terms and conditions governing the use of Crown Security Agencies' website, services, and legal policies.",
+    description: "Read the terms and conditions for using the Crown Security Agencies website and engaging our security services.",
     url: "/terms-and-conditions",
     images: [
       {
@@ -26,7 +26,7 @@ export const metadata = {
   },
   twitter: {
     title: "Terms & Conditions | Crown Security Agencies",
-    description: "Read the terms and conditions governing the use of Crown Security Agencies' website, services, and legal policies.",
+    description: "Read the terms and conditions for using the Crown Security Agencies website and engaging our security services.",
     images: ["/images/home/home-hero-bg.webp"],
   },
   robots: {
