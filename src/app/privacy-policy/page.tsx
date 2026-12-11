@@ -5,15 +5,15 @@ import styles from '@/styles/legal-page.module.scss';
 export const revalidate = 86400;
 
 export const metadata = {
-  title: "Privacy Policy",
-  description: "Review Crown Security Agencies' privacy policy to understand how we collect, use, and protect your personal information.",
+  title: "Privacy Policy | Crown Security Agencies",
+  description: "Learn how Crown Security Agencies collects, uses and protects your personal information when you visit our website or request our services.",
   keywords: ["privacy policy", "data protection", "personal information", "privacy terms", "data security", "information protection"],
   alternates: {
     canonical: "/privacy-policy",
   },
   openGraph: {
     title: "Privacy Policy | Crown Security Agencies",
-    description: "Review Crown Security Agencies' privacy policy to understand how we collect, use, and protect your personal information.",
+    description: "Learn how Crown Security Agencies collects, uses and protects your personal information when you visit our website or request our services.",
     url: "/privacy-policy",
     images: [
       {
@@ -26,7 +26,7 @@ export const metadata = {
   },
   twitter: {
     title: "Privacy Policy | Crown Security Agencies",
-    description: "Review Crown Security Agencies' privacy policy to understand how we collect, use, and protect your personal information.",
+    description: "Learn how Crown Security Agencies collects, uses and protects your personal information when you visit our website or request our services.",
     images: ["/images/home/home-hero-bg.webp"],
   },
   robots: {
