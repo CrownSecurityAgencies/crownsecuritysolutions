@@ -5,15 +5,15 @@ import styles from './page.module.scss';
 export const revalidate = 3600;
 
 export const metadata = {
-  title: "Contact Us",
-  description: "Contact Crown Security Agencies for professional security services, consultations, and customized security solutions.",
+  title: "Contact Crown Security Agencies | Free Site Review",
+  description: "Contact Crown Security Agencies in Thane for a customised proposal and free site review. Call +91 8108107824 today. Visit our Thane offices.",
   keywords: ["contact us", "security consultation", "security services", "contact security company", "professional security", "security solutions"],
   alternates: {
     canonical: "/contact-us",
   },
   openGraph: {
-    title: "Contact Us | Crown Security Agencies",
-    description: "Contact Crown Security Agencies for professional security services, consultations, and customized security solutions.",
+    title: "Contact Crown Security Agencies | Free Site Review",
+    description: "Contact Crown Security Agencies in Thane for a customised proposal and free site review. Call +91 8108107824 today. Visit our Thane offices.",
     url: "/contact-us",
     images: [
       {
@@ -25,8 +25,8 @@ export const metadata = {
     ],
   },
   twitter: {
-    title: "Contact Us | Crown Security Agencies",
-    description: "Contact Crown Security Agencies for professional security services, consultations, and customized security solutions.",
+    title: "Contact Crown Security Agencies | Free Site Review",
+    description: "Contact Crown Security Agencies in Thane for a customised proposal and free site review. Call +91 8108107824 today. Visit our Thane offices.",
     images: ["/images/home/home-hero-bg.webp"],
   },
   robots: {
