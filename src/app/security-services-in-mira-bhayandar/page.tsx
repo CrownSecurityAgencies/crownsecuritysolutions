@@ -4,10 +4,10 @@ import LocationLandingPage from "@/components/Sections/LocationLandingPage/Locat
 export const revalidate = 3600;
 export const metadata: Metadata = {
  title: "Security Services in Mira Bhayandar | Crown Security Agencies",
- description: "Guidance on selecting security services in Mira Bhayandar, including guard checks, licensing, supervision, replacement planning and property-specific services.",
+ description: "Security services in Mira Bhayandar for societies, offices and industrial units. PSARA-licensed, police-verified guards. Free site review.",
  alternates: { canonical: "/security-services-in-mira-bhayandar/" },
- openGraph: { title: "Security Services in Mira Bhayandar | Crown Security Agencies", description: "Guidance on selecting security services in Mira Bhayandar, including guard checks, licensing, supervision, replacement planning and property-specific services.", url: "/security-services-in-mira-bhayandar/", type: "website", images: [{ url: "/images/home/home-hero-bg.webp", width: 1200, height: 630, alt: "Crown Security Agencies" }] },
- twitter: { card: "summary_large_image", title: "Security Services in Mira Bhayandar | Crown Security Agencies", description: "Guidance on selecting security services in Mira Bhayandar, including guard checks, licensing, supervision, replacement planning and property-specific services.", images: ["/images/home/home-hero-bg.webp"] },
+ openGraph: { title: "Security Services in Mira Bhayandar | Crown Security Agencies", description: "Security services in Mira Bhayandar for societies, offices and industrial units. PSARA-licensed, police-verified guards. Free site review.", url: "/security-services-in-mira-bhayandar/", type: "website", images: [{ url: "/images/home/home-hero-bg.webp", width: 1200, height: 630, alt: "Crown Security Agencies" }] },
+ twitter: { card: "summary_large_image", title: "Security Services in Mira Bhayandar | Crown Security Agencies", description: "Security services in Mira Bhayandar for societies, offices and industrial units. PSARA-licensed, police-verified guards. Free site review.", images: ["/images/home/home-hero-bg.webp"] },
  robots: { index: true, follow: true }
 };
 
