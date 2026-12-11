@@ -8,8 +8,8 @@ import { careerspageHero } from '@/data/heroSections';
 export const revalidate = 3600;
 
 export const metadata = {
-  title: "Security Guard Jobs & Careers",
-  description: "Explore security guard, lady guard, security supervisor and field officer career opportunities with Crown Security Agencies. View current openings and apply online.",
+  title: "Security Guard Jobs | Careers at Crown Security Agencies",
+  description: "Apply for security guard and field officer jobs at Crown Security Agencies. Join a PSARA-licensed team with training and growth opportunities.",
   keywords: [
     "security guard jobs",
     "security guard job in Thane",
@@ -32,8 +32,8 @@ export const metadata = {
     canonical: "/careers/",
   },
   openGraph: {
-    title: "Security Guard Jobs & Careers | Crown Security Agencies",
-    description: "Explore security guard, lady guard, security supervisor and field officer career opportunities with Crown Security Agencies. View current openings and apply online.",
+    title: "Security Guard Jobs | Careers at Crown Security Agencies",
+    description: "Apply for security guard and field officer jobs at Crown Security Agencies. Join a PSARA-licensed team with training and growth opportunities.",
     url: "/careers/",
     images: [
       {
@@ -45,8 +45,8 @@ export const metadata = {
     ],
   },
   twitter: {
-    title: "Security Guard Jobs & Careers | Crown Security Agencies",
-    description: "Explore security guard, lady guard, security supervisor and field officer career opportunities with Crown Security Agencies. View current openings and apply online.",
+    title: "Security Guard Jobs | Careers at Crown Security Agencies",
+    description: "Apply for security guard and field officer jobs at Crown Security Agencies. Join a PSARA-licensed team with training and growth opportunities.",
     images: ["/images/home/home-hero-bg.webp"],
   },
   robots: {
