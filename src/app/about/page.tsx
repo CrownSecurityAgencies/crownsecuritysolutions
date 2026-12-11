@@ -21,15 +21,15 @@ import styles from './page.module.scss';
 export const revalidate = 3600;
 
 export const metadata = {
-  title: "About Us",
-  description: "Learn about Crown Security Agencies, our experience, values, and commitment to delivering professional and dependable security services.",
+  title: "About Crown Security Agencies | Security Since 1997",
+  description: "Founded in 1997, Crown Security Agencies protects people and property across 7 states with 2000+ trained personnel and 200+ operational sites.",
   keywords: ["about us", "security company", "security experts", "security services", "professional security", "security solutions"],
   alternates: {
     canonical: "/about/",
   },
   openGraph: {
-    title: "About Us | Crown Security Agencies",
-    description: "Learn about Crown Security Agencies, our experience, values, and commitment to delivering professional and dependable security services.",
+    title: "About Crown Security Agencies | Security Since 1997",
+    description: "Founded in 1997, Crown Security Agencies protects people and property across 7 states with 2000+ trained personnel and 200+ operational sites.",
     url: "/about/",
     images: [
       {
@@ -41,8 +41,8 @@ export const metadata = {
     ],
   },
   twitter: {
-    title: "About Us | Crown Security Agencies",
-    description: "Learn about Crown Security Agencies, our experience, values, and commitment to delivering professional and dependable security services.",
+    title: "About Crown Security Agencies | Security Since 1997",
+    description: "Founded in 1997, Crown Security Agencies protects people and property across 7 states with 2000+ trained personnel and 200+ operational sites.",
     images: ["/images/about/about-hero-bg.webp"],
   },
   robots: {
