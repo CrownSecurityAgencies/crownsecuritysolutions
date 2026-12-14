@@ -16,7 +16,7 @@ module.exports = {
     { loc: '/security-services-in-palghar/', changefreq: 'monthly', priority: 0.8 },
     { loc: '/blog/', changefreq: 'weekly', priority: 0.7 },
     { loc: '/blog/corporate-office-security-risk-assessment/', changefreq: 'monthly', priority: 0.7 },
-    { loc: '/blog/best-security-agency-factory-industrial-facility/', changefreq: 'monthly', priority: 0.7 },
+    { loc: '/blog/how-to-choose-the-best-security-agency-for-your-factory-or-industrial-facility/', changefreq: 'monthly', priority: 0.7 },
   ],
   robotsTxtOptions: {
     policies: [
