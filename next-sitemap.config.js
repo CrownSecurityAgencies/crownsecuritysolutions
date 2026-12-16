@@ -5,6 +5,7 @@ module.exports = {
   sitemapSize: 7000,
   exclude: ['/_next/*', '/api/*', '/thank-you', '/thank-you/', '/security-assessment', '/security-assessment/'],
   additionalPaths: async () => [
+    { loc: '/security-services-in-mumbai/', changefreq: 'monthly', priority: 0.85 },
     { loc: '/security-services-in-thane/', changefreq: 'monthly', priority: 0.8 },
     { loc: '/security-services-in-bhiwandi/', changefreq: 'monthly', priority: 0.8 },
     { loc: '/security-services-in-panvel/', changefreq: 'monthly', priority: 0.8 },
