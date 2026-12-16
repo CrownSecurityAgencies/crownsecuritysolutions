@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { WHATSAPP_MESSAGE, WHATSAPP_NUMBER } from "@/lib/leadConfig";
 
 const siteUrl = "https://crownsecuritysolutions.com";
 const canonicalPath = "/blog/how-to-choose-the-best-security-agency-for-your-factory-or-industrial-facility/";
@@ -82,9 +83,11 @@ function ArticleImage({ src, alt }: { src: string; alt: string }) {
   );
 }
 
+const faqSchema = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: [{"@type":"Question","name":"How do I choose the best security agency for my factory?","acceptedAnswer":{"@type":"Answer","text":"Check the PSARA licence, industrial experience, guard training, supervision method and reporting. Then ask for a site survey before you decide."}},{"@type":"Question","name":"What licence should a security agency have in India?","acceptedAnswer":{"@type":"Answer","text":"A private security agency must hold a valid PSARA licence for the relevant state or states in which it operates. Also review applicable PF, ESIC and state labour compliance records."}},{"@type":"Question","name":"How many guards does a factory need?","acceptedAnswer":{"@type":"Answer","text":"It depends on your facility size, gates, shifts and risk areas. A site survey helps determine the right deployment."}},{"@type":"Question","name":"What is the difference between factory security and normal security?","acceptedAnswer":{"@type":"Answer","text":"Factory security covers vehicle checks, gate passes, fire safety, PPE rules and night patrols. The plan must account for industrial processes and site-specific risks."}},{"@type":"Question","name":"Can one agency manage security at several plants?","acceptedAnswer":{"@type":"Answer","text":"Yes, if it has the operational capacity, supervisors and regional coverage to manage each site consistently. Ask for details of its service locations and supervision structure."}}] };
 export default function BestFactorySecurityAgencyPage() {
   return (
     <main style={{ background: "#fff", color: "#17212b" }}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }} />
       <header style={{ background: "#101820", color: "#fff" }}>
         <div style={{ maxWidth: 1160, margin: "0 auto", padding: "clamp(54px, 8vw, 92px) 24px 42px" }}>
@@ -194,6 +197,7 @@ export default function BestFactorySecurityAgencyPage() {
           <h2 style={h2Style}>Talk to Crown Security Agencies About Your Plant</h2>
           <p style={pStyle}>Every factory has its own risks. A short conversation can show you where yours are. Book a site security review with <Link href="/contact-us/" style={linkStyle}>Crown Security Agencies</Link> and get clear answers about your gates, guards and shifts.</p>
           <Link href="/contact-us/" style={{ display: "inline-block", background: "#c5a12e", color: "#111827", padding: "13px 22px", borderRadius: 7, fontWeight: 700, textDecoration: "none" }}>Discuss Your Factory Security Requirements</Link>
+          {WHATSAPP_NUMBER && <a href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`} target="_blank" rel="noopener noreferrer" style={{ display: "inline-block", marginLeft: 12, marginTop: 10, background: "#168b52", color: "#fff", padding: "13px 22px", borderRadius: 7, fontWeight: 700, textDecoration: "none" }}>Chat on WhatsApp</a>}
         </section>
 
         <section style={sectionStyle}>
