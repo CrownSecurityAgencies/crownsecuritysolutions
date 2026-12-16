@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
+import { WHATSAPP_MESSAGE, WHATSAPP_NUMBER } from "@/lib/leadConfig";
 
 const siteUrl = "https://crownsecuritysolutions.com";
 const path = "/blog/corporate-office-security-risk-assessment/";
@@ -82,9 +83,11 @@ function ArticleImage({ src, alt }: { src: string; alt: string }) {
   );
 }
 
+const faqSchema = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: [{"@type":"Question","name":"What is a corporate office security risk assessment?","acceptedAnswer":{"@type":"Answer","text":"It is a review of your office to find security gaps in people, property and processes. It ends with a prioritised list of recommended actions."}},{"@type":"Question","name":"How often should an office do a security audit?","acceptedAnswer":{"@type":"Answer","text":"Do a full review once a year. Run a quick checklist every quarter, and again after an incident or office move."}},{"@type":"Question","name":"How long does a site assessment take?","acceptedAnswer":{"@type":"Answer","text":"A medium office may take one to two days to review. Large business parks may need more time, depending on their size and complexity."}},{"@type":"Question","name":"What should a security risk report include?","acceptedAnswer":{"@type":"Answer","text":"It should cover entry points, access control, CCTV, guard deployment, emergency plans and a prioritised action list."}},{"@type":"Question","name":"Can small offices benefit from a risk assessment?","acceptedAnswer":{"@type":"Answer","text":"Yes. Smaller offices can also have gaps in access control, visitor handling and emergency readiness. An assessment can identify practical improvements that fit the premises and available budget."}}] };
 export default function CorporateOfficeSecurityRiskAssessmentPage() {
   return (
     <main style={{ background: "#fff", color: "#17212b" }}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }} />
       <header style={{ background: "#101820", color: "#fff" }}>
         <div style={{ maxWidth: 1160, margin: "0 auto", padding: "clamp(54px, 8vw, 92px) 24px 42px" }}>
@@ -197,6 +200,7 @@ export default function CorporateOfficeSecurityRiskAssessmentPage() {
           <p style={pStyle}>Every office has weak spots. The question is whether you find them first. A structured review can help you understand your building, your people and your risks.</p>
           <p style={pStyle}>Book a site security review with <Link href="/contact-us/" style={linkStyle}>Crown Security Agencies</Link> to discuss your premises and operational requirements.</p>
           <Link href="/contact-us/" style={{ display: "inline-block", background: "#c5a12e", color: "#111827", padding: "13px 22px", borderRadius: 7, fontWeight: 700, textDecoration: "none" }}>Discuss Your Security Requirements</Link>
+          {WHATSAPP_NUMBER && <a href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`} target="_blank" rel="noopener noreferrer" style={{ display: "inline-block", marginLeft: 12, marginTop: 10, background: "#168b52", color: "#fff", padding: "13px 22px", borderRadius: 7, fontWeight: 700, textDecoration: "none" }}>Chat on WhatsApp</a>}
         </section>
 
         <section style={sectionStyle}>
