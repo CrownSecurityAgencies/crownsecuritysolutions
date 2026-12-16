@@ -2,6 +2,7 @@ import type { CSSProperties } from "react";
 import HeroSection from "@/components/Sections/HeroSection/HeroSection";
 import LeadForm from "@/components/Sections/LeadForm/LeadForm";
 import EndCta from "@/components/Sections/EndCta/EndCta";
+import { WHATSAPP_MESSAGE, WHATSAPP_NUMBER } from "@/lib/leadConfig";
 
 export type LocationPageData = {
   title: string; description: string; intro: string;
@@ -20,7 +21,10 @@ const grid: CSSProperties = { display: "grid", gridTemplateColumns: "repeat(auto
 const card: CSSProperties = { border: "1px solid #e5e7eb", borderRadius: "12px", padding: "22px", background: "#fff" };
 
 export default function LocationLandingPage({ data, slug }: { data: LocationPageData; slug: string }) {
+  const faqSchema = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: data.faqs.map((item) => ({ "@type": "Question", name: item.question, acceptedAnswer: { "@type": "Answer", text: item.answer } })) };
+  const whatsappHref = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_MESSAGE + " — " + data.title)}`;
   return <>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
     <HeroSection media={{ type: "image", src: "/images/home/home-hero-bg.webp", alt: "Crown Security Agencies security services" }}
       content={{ title: data.title, description: data.description, buttons: [
         { text: "Request a Site Survey", href: "#location-site-survey", variant: "primary" },
@@ -45,6 +49,7 @@ export default function LocationLandingPage({ data, slug }: { data: LocationPage
       <h3 style={{ fontSize: "1.08rem", marginBottom: 8, color: "#171717" }}>{x.question}</h3><p style={{ ...para, marginBottom: 0 }}>{x.answer}</p>
     </article>)}</div></section>
     <div id="location-site-survey"><LeadForm service={data.title} title="Request a security site survey" intro={data.formIntro} idPrefix={slug.replaceAll("-", "")} /></div>
+    {WHATSAPP_NUMBER && <section style={{ ...section, paddingTop: 0 }}><a href={whatsappHref} target="_blank" rel="noopener noreferrer" style={{ display: "inline-flex", alignItems: "center", background: "#168b52", color: "#fff", padding: "14px 22px", borderRadius: 8, fontWeight: 700, textDecoration: "none" }} aria-label="Discuss your location security requirements on WhatsApp">Discuss your security requirements on WhatsApp</a></section>}
     <EndCta />
   </>;
 }
