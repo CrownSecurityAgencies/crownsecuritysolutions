@@ -6,7 +6,7 @@ export const metadata: Metadata = {
  title: "Security Guard in Vasai-Virar",
  description: "Security guard services in Vasai-Virar for warehouses, factories, societies and offices. Police-verified guards with 24×7 support from Crown.",
  alternates: { canonical: "/security-guard-in-vasai-virar/" },
- openGraph: { title: "Security Guard in Vasai-Virar | Crown Security Agencies", description: "Security guard services in Vasai-Virar for warehouses, factories, societies and offices. Police-verified guards with 24×7 support from Crown.", url: "/security-guard-in-vasai-virar/", type: "website", images: [{ url: "/images/home/home-hero-bg.webp", width: 1200, height: 630, alt: "Crown Security Agencies" }] },
+ openGraph: { title: "Security Guard in Vasai-Virar", description: "Security guard services in Vasai-Virar for warehouses, factories, societies and offices. Police-verified guards with 24×7 support from Crown.", url: "/security-guard-in-vasai-virar/", type: "website", images: [{ url: "/images/home/home-hero-bg.webp", width: 1200, height: 630, alt: "Crown Security Agencies" }] },
  twitter: { card: "summary_large_image", title: "Security Guard in Vasai-Virar | Crown Security Agencies", description: "Security guard services in Vasai-Virar for warehouses, factories, societies and offices. Police-verified guards with 24×7 support from Crown.", images: ["/images/home/home-hero-bg.webp"] },
  robots: { index: true, follow: true }
 };
