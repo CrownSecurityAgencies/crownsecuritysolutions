@@ -3,7 +3,7 @@ import LocationLandingPage from "@/components/Sections/LocationLandingPage/Locat
 
 export const revalidate = 3600;
 export const metadata: Metadata = {
- title: "Security Guard in Vasai-Virar | Crown Security Agencies",
+ title: "Security Guard in Vasai-Virar",
  description: "Security guard services in Vasai-Virar for warehouses, factories, societies and offices. Police-verified guards with 24×7 support from Crown.",
  alternates: { canonical: "/security-guard-in-vasai-virar/" },
  openGraph: { title: "Security Guard in Vasai-Virar | Crown Security Agencies", description: "Security guard services in Vasai-Virar for warehouses, factories, societies and offices. Police-verified guards with 24×7 support from Crown.", url: "/security-guard-in-vasai-virar/", type: "website", images: [{ url: "/images/home/home-hero-bg.webp", width: 1200, height: 630, alt: "Crown Security Agencies" }] },
