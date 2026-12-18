@@ -3,7 +3,7 @@ import LocationLandingPage from "@/components/Sections/LocationLandingPage/Locat
 
 export const revalidate = 3600;
 export const metadata: Metadata = {
- title: "Security Services in Navi Mumbai | Crown Security Agencies",
+ title: "Security Services in Navi Mumbai",
  description: "Security services in Navi Mumbai for corporate parks, warehouses, societies and malls. Police-verified guards with 24×7 support.",
  alternates: { canonical: "/security-services-in-navi-mumbai/" },
  openGraph: { title: "Security Services in Navi Mumbai | Crown Security Agencies", description: "Security services in Navi Mumbai for corporate parks, warehouses, societies and malls. Police-verified guards with 24×7 support.", url: "/security-services-in-navi-mumbai/", type: "website", images: [{ url: "/images/home/home-hero-bg.webp", width: 1200, height: 630, alt: "Crown Security Agencies" }] },
