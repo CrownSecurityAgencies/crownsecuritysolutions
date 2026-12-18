@@ -6,7 +6,7 @@ export const metadata: Metadata = {
  title: "Security Services in Panvel",
  description: "Security services in Panvel for industrial, logistics and residential sites. PSARA-licensed, police-verified guards. Request a free site review.",
  alternates: { canonical: "/security-services-in-panvel/" },
- openGraph: { title: "Security Services in Panvel | Crown Security Agencies", description: "Security services in Panvel for industrial, logistics and residential sites. PSARA-licensed, police-verified guards. Request a free site review.", url: "/security-services-in-panvel/", type: "website", images: [{ url: "/images/home/home-hero-bg.webp", width: 1200, height: 630, alt: "Crown Security Agencies" }] },
+ openGraph: { title: "Security Services in Panvel", description: "Security services in Panvel for industrial, logistics and residential sites. PSARA-licensed, police-verified guards. Request a free site review.", url: "/security-services-in-panvel/", type: "website", images: [{ url: "/images/home/home-hero-bg.webp", width: 1200, height: 630, alt: "Crown Security Agencies" }] },
  twitter: { card: "summary_large_image", title: "Security Services in Panvel | Crown Security Agencies", description: "Security services in Panvel for industrial, logistics and residential sites. PSARA-licensed, police-verified guards. Request a free site review.", images: ["/images/home/home-hero-bg.webp"] },
  robots: { index: true, follow: true }
 };
