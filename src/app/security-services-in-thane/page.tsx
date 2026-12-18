@@ -8,7 +8,7 @@ export const revalidate = 3600;
 const pageUrl = "/security-services-in-thane/";
 
 export const metadata = {
-  title: "Security Services in Thane | Crown Security Agencies",
+  title: "Security Services in Thane",
   description:
     "PSARA-licensed security services in Thane from Crown Security Agencies. Police-verified guards, 24×7 control room and free site review. Call today.",
   keywords: [
@@ -204,8 +204,10 @@ const faqs = [
 ];
 
 export default function SecurityServicesInThanePage() {
+  const faqSchema = { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqs.map((item) => ({ "@type": "Question", name: item.question, acceptedAnswer: { "@type": "Answer", text: item.answer } })) };
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       <HeroSection
         media={{
           type: "image",
