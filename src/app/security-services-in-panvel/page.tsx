@@ -3,7 +3,7 @@ import LocationLandingPage from "@/components/Sections/LocationLandingPage/Locat
 
 export const revalidate = 3600;
 export const metadata: Metadata = {
- title: "Security Services in Panvel | Crown Security Agencies",
+ title: "Security Services in Panvel",
  description: "Security services in Panvel for industrial, logistics and residential sites. PSARA-licensed, police-verified guards. Request a free site review.",
  alternates: { canonical: "/security-services-in-panvel/" },
  openGraph: { title: "Security Services in Panvel | Crown Security Agencies", description: "Security services in Panvel for industrial, logistics and residential sites. PSARA-licensed, police-verified guards. Request a free site review.", url: "/security-services-in-panvel/", type: "website", images: [{ url: "/images/home/home-hero-bg.webp", width: 1200, height: 630, alt: "Crown Security Agencies" }] },
