@@ -3,7 +3,7 @@ import LocationLandingPage from "@/components/Sections/LocationLandingPage/Locat
 
 export const revalidate = 3600;
 export const metadata: Metadata = {
- title: "Security Guard in Dombivli | Crown Security Agencies",
+ title: "Security Guard in Dombivli",
  description: "Hire trained, police-verified security guards in Dombivli for societies, offices and factories. PSARA-licensed agency with 24×7 support. Get a quote.",
  alternates: { canonical: "/security-guard-in-dombivli/" },
  openGraph: { title: "Security Guard in Dombivli | Crown Security Agencies", description: "Hire trained, police-verified security guards in Dombivli for societies, offices and factories. PSARA-licensed agency with 24×7 support. Get a quote.", url: "/security-guard-in-dombivli/", type: "website", images: [{ url: "/images/home/home-hero-bg.webp", width: 1200, height: 630, alt: "Crown Security Agencies" }] },
