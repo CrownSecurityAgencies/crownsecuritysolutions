@@ -6,7 +6,7 @@ export const metadata: Metadata = {
  title: "Security Guard in Dombivli",
  description: "Hire trained, police-verified security guards in Dombivli for societies, offices and factories. PSARA-licensed agency with 24×7 support. Get a quote.",
  alternates: { canonical: "/security-guard-in-dombivli/" },
- openGraph: { title: "Security Guard in Dombivli | Crown Security Agencies", description: "Hire trained, police-verified security guards in Dombivli for societies, offices and factories. PSARA-licensed agency with 24×7 support. Get a quote.", url: "/security-guard-in-dombivli/", type: "website", images: [{ url: "/images/home/home-hero-bg.webp", width: 1200, height: 630, alt: "Crown Security Agencies" }] },
+ openGraph: { title: "Security Guard in Dombivli", description: "Hire trained, police-verified security guards in Dombivli for societies, offices and factories. PSARA-licensed agency with 24×7 support. Get a quote.", url: "/security-guard-in-dombivli/", type: "website", images: [{ url: "/images/home/home-hero-bg.webp", width: 1200, height: 630, alt: "Crown Security Agencies" }] },
  twitter: { card: "summary_large_image", title: "Security Guard in Dombivli | Crown Security Agencies", description: "Hire trained, police-verified security guards in Dombivli for societies, offices and factories. PSARA-licensed agency with 24×7 support. Get a quote.", images: ["/images/home/home-hero-bg.webp"] },
  robots: { index: true, follow: true }
 };
