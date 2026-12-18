@@ -3,7 +3,7 @@ import LocationLandingPage from "@/components/Sections/LocationLandingPage/Locat
 
 export const revalidate = 3600;
 export const metadata: Metadata = {
-  title: "Security Services in Mumbai | Crown Security Agencies",
+  title: "Security Services in Mumbai",
   description: "Security services in Mumbai for offices, commercial buildings, industrial units and warehouses. Request a site survey from Crown Security Agencies.",
   alternates: { canonical: "/security-services-in-mumbai/" },
   openGraph: { title: "Security Services in Mumbai | Crown Security Agencies", description: "Security services in Mumbai for offices, commercial buildings, industrial units and warehouses. Request a site survey from Crown Security Agencies.", url: "/security-services-in-mumbai/", type: "website", images: [{ url: "/images/home/home-hero-bg.webp", width: 1200, height: 630, alt: "Crown Security Agencies security services in Mumbai" }] },
