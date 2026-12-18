@@ -21,7 +21,7 @@ export const metadata = {
   ],
   alternates: { canonical: pageUrl },
   openGraph: {
-    title: "Security Services in Thane | Crown Security Agencies",
+    title: "Security Services in Thane",
     description:
       "PSARA-licensed security services in Thane from Crown Security Agencies. Police-verified guards, 24×7 control room and free site review. Call today.",
     url: pageUrl,
