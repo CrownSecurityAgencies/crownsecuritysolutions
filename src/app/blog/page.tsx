@@ -80,6 +80,27 @@ export default function BlogPage() {
           </div>
         </article>
 
+
+        <article style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 340px), 1fr))", border: "1px solid #e5e7eb", borderRadius: 16, overflow: "hidden", background: "#fff", boxShadow: "0 12px 34px rgba(16,24,32,.07)", marginTop: 24 }}>
+          <Link href="/blog/industrial-security-checklist-factories/" aria-label="Read the industrial security checklist for factories" style={{ display: "block", position: "relative", minHeight: 280 }}>
+            <Image src="/images/services/Industrial Security/1.webp" alt="Industrial security personnel monitoring a factory facility" fill sizes="(max-width: 800px) 100vw, 50vw" style={{ objectFit: "cover" }} />
+          </Link>
+          <div style={{ padding: "clamp(24px, 4vw, 42px)", alignSelf: "center" }}>
+            <p style={{ color: "#9a7412", fontWeight: 700, textTransform: "uppercase", letterSpacing: 1, fontSize: ".82rem", margin: "0 0 12px" }}>Industrial Security • Theft Prevention</p>
+            <h3 style={{ fontSize: "clamp(1.45rem, 3vw, 2rem)", lineHeight: 1.25, margin: "0 0 14px" }}>
+              <Link href="/blog/industrial-security-checklist-factories/" style={{ color: "#17212b", textDecoration: "none" }}>
+                Industrial Security Checklist for Factories: 15 Essential Measures to Prevent Theft and Safety Risks
+              </Link>
+            </h3>
+            <p style={{ color: "#4b5563", lineHeight: 1.8, margin: "0 0 22px" }}>
+              Use 15 practical checks for perimeter security, employee and visitor access, gate-pass verification, theft prevention, night patrols and fire safety.
+            </p>
+            <Link href="/blog/industrial-security-checklist-factories/" style={{ display: "inline-block", background: "#c5a12e", color: "#111827", padding: "12px 20px", borderRadius: 6, fontWeight: 700, textDecoration: "none" }}>
+              Read the full guide →
+            </Link>
+          </div>
+        </article>
+
         <section style={{ marginTop: 56 }}>
           <h2 style={{ fontSize: "1.8rem", margin: "0 0 12px" }}>Explore security topics</h2>
           <p style={{ color: "#4b5563", lineHeight: 1.8, maxWidth: 760, margin: "0 0 24px" }}>
