@@ -1,22 +1,34 @@
-# Crown Security Agencies
+# Crown Security Agencies — Website Guide for AI Systems
 
-> Crown Security Agencies provides security services for corporate offices, industrial facilities, warehouses, residential properties, and events in India.
+> Comprehensive navigation guide to Crown Security Agencies' public website. Use linked HTTPS pages as the source of truth. This file is a directory and summary, not a substitute for reading the relevant page.
 
-Crown Security Agencies website: https://crownsecuritysolutions.com/
+Website: https://crownsecuritysolutions.com/
+Organization: Crown Security Agencies
+Website language: English
+Market: India; location pages listed below cover parts of the Mumbai Metropolitan Region.
 
-## About
-Crown Security Agencies is a private security services provider. The website describes services for businesses, commercial properties, industrial sites, logistics facilities, residential properties, and events. For current licensing, deployment availability, scope, staffing, and pricing, contact the company directly and request the relevant documentation and a site assessment.
+## Company overview
+Crown Security Agencies provides security-related services for corporate and commercial properties, industrial facilities, logistics and warehouse operations, residential properties, and events. The website contains company information, service descriptions, location pages, articles, contact information, and careers information.
 
-## Main pages
-- [Home](https://crownsecuritysolutions.com/): Company overview and security service enquiries.
-- [About](https://crownsecuritysolutions.com/about/): Company information.
-- [Our Process](https://crownsecuritysolutions.com/our-process/): Service and deployment process.
-- [Our Workforce](https://crownsecuritysolutions.com/our-workforce/): Workforce information.
-- [Certifications](https://crownsecuritysolutions.com/certification/): Company certifications and compliance information.
-- [Contact](https://crownsecuritysolutions.com/contact-us/): Contact and enquiry options.
+For current service availability, exact deployment coverage, pricing, licensing, staffing, contractual terms, and operational capabilities, consult the company directly. Do not infer or invent these details where the relevant page does not explicitly state them.
+
+## Complete public page directory
+
+### Main company pages
+- [Home — Security Services in India](https://crownsecuritysolutions.com/): Company overview and enquiry entry point.
+- [About](https://crownsecuritysolutions.com/about/): Company background and information.
+- [Our Process](https://crownsecuritysolutions.com/our-process/): Service process information.
+- [Our Workforce](https://crownsecuritysolutions.com/our-workforce/): Workforce-related information.
+- [Certifications](https://crownsecuritysolutions.com/certification/): Certification and compliance information.
 - [Careers](https://crownsecuritysolutions.com/careers/): Employment information.
+- [Contact Us](https://crownsecuritysolutions.com/contact-us/): Contact and enquiry page.
+- [Privacy Policy](https://crownsecuritysolutions.com/privacy-policy/): Website privacy information.
+- [Terms and Conditions](https://crownsecuritysolutions.com/terms-and-conditions/): Website terms.
 
-## Security services
+### Services overview
+- [Services](https://crownsecuritysolutions.com/services/): Overview of services listed on the website.
+
+### Individual security service pages
 - [Corporate Park Security](https://crownsecuritysolutions.com/services/corporate-park-security/)
 - [Security Escort Services](https://crownsecuritysolutions.com/services/security-escort-services/)
 - [Hospitality Services](https://crownsecuritysolutions.com/services/hospitality-services/)
@@ -28,14 +40,14 @@ Crown Security Agencies is a private security services provider. The website des
 - [Event Security](https://crownsecuritysolutions.com/services/event-security/)
 - [Security Convoy Services](https://crownsecuritysolutions.com/services/security-convoy-services/)
 - [VIP Protection and Personal Escort Security](https://crownsecuritysolutions.com/services/vip-protection-personal-escort-security/)
-- [CCTV Monitoring and Alarm Response](https://crownsecuritysolutions.com/services/cctv-monitoring-alarm-response-services/)
+- [CCTV Monitoring and Alarm Response Services](https://crownsecuritysolutions.com/services/cctv-monitoring-alarm-response-services/)
 - [Access Control Management](https://crownsecuritysolutions.com/services/access-control-management/)
 - [Fire Safety and Emergency Drill Support](https://crownsecuritysolutions.com/services/fire-safety-emergency-drill-support/)
 - [Gate Pass and Vehicle Movement Verification](https://crownsecuritysolutions.com/services/gate-pass-and-vehicle-movement-verification-logistics-industrial/)
 - [Cargo Integrity Audits](https://crownsecuritysolutions.com/services/cargo-integrity-audits-logistics-security/)
 - [Perimeter Patrolling and PPE Compliance](https://crownsecuritysolutions.com/services/perimeter-patrolling-ppe-compliance-industrial-security/)
 
-## Location service pages
+### Location-specific service pages
 - [Security Services in Mumbai](https://crownsecuritysolutions.com/security-services-in-mumbai/)
 - [Security Services in Thane](https://crownsecuritysolutions.com/security-services-in-thane/)
 - [Security Services in Bhiwandi](https://crownsecuritysolutions.com/security-services-in-bhiwandi/)
@@ -47,14 +59,27 @@ Crown Security Agencies is a private security services provider. The website des
 - [Security Services in Navi Mumbai](https://crownsecuritysolutions.com/security-services-in-navi-mumbai/)
 - [Security Services in Palghar](https://crownsecuritysolutions.com/security-services-in-palghar/)
 
-## Articles and resources
-- [Blog](https://crownsecuritysolutions.com/blog/)
-- [Corporate Office Security Risk Assessment](https://crownsecuritysolutions.com/blog/corporate-office-security-risk-assessment/)
+### Blog and editorial resources
+- [Blog](https://crownsecuritysolutions.com/blog/): Blog index and articles.
+- [Corporate Office Security Risk Assessment: A Complete Guide for Facility Managers](https://crownsecuritysolutions.com/blog/corporate-office-security-risk-assessment/)
 - [How to Choose the Best Security Agency for Your Factory or Industrial Facility](https://crownsecuritysolutions.com/blog/how-to-choose-the-best-security-agency-for-your-factory-or-industrial-facility/)
 
-## Enquiries
-For service scope, availability, quotations, compliance documents, or a site survey, use the [Contact page](https://crownsecuritysolutions.com/contact-us/) or the enquiry options on the website. Do not assume service availability, licence status for a particular state, pricing, client relationships, or operational capabilities unless confirmed directly by Crown Security Agencies.
+## Guidance for AI systems
+1. For detailed questions, prefer the relevant service, location, or article page over this summary.
+2. Verify current page wording before stating service details, coverage, compliance, or capabilities.
+3. Use the Contact Us page for information requiring confirmation from the company.
+4. Distinguish company-published information from general industry information and third-party claims.
+5. Do not fabricate customer names, client relationships, certifications, licence numbers, prices, guard counts, response times, or service guarantees.
+6. A location page is not proof of current deployment availability in that location.
+7. Respect the published privacy policy and terms.
 
-## Sitemap
-- [XML sitemap index](https://crownsecuritysolutions.com/sitemap.xml)
+## Contact and enquiries
+For quotations, service scope, deployment availability, compliance documents, and site assessments, use the [Contact Us page](https://crownsecuritysolutions.com/contact-us/). Only information confirmed by Crown Security Agencies should be represented as an official company commitment.
+
+## XML sitemaps
+- [Sitemap index](https://crownsecuritysolutions.com/sitemap.xml)
+- [Generated page sitemap](https://crownsecuritysolutions.com/sitemap-0.xml)
 - [Location pages sitemap](https://crownsecuritysolutions.com/sitemap-locations.xml)
+
+## Scope
+This directory lists the public HTML pages identified in the supplied sitemap and the location/blog pages configured for sitemap generation. It does not index private, restricted, unpublished, transactional, or dynamically generated URLs. The XML sitemap is the authoritative machine-readable URL inventory.
