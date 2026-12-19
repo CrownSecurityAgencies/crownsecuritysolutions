@@ -3,6 +3,7 @@ module.exports = {
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL || 'https://crownsecuritysolutions.com',
   generateRobotsTxt: true,
   sitemapSize: 7000,
+  additionalSitemaps: ['https://crownsecuritysolutions.com/sitemap-locations.xml'],
   exclude: ['/_next/*', '/api/*', '/thank-you', '/thank-you/', '/security-assessment', '/security-assessment/'],
   additionalPaths: async () => [
     { loc: '/security-services-in-mumbai/', changefreq: 'monthly', priority: 0.85 },
