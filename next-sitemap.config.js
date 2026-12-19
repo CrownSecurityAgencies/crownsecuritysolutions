@@ -19,6 +19,7 @@ module.exports = {
     { loc: '/blog/', changefreq: 'weekly', priority: 0.7 },
     { loc: '/blog/corporate-office-security-risk-assessment/', changefreq: 'monthly', priority: 0.7 },
     { loc: '/blog/how-to-choose-the-best-security-agency-for-your-factory-or-industrial-facility/', changefreq: 'monthly', priority: 0.7 },
+    { loc: '/blog/industrial-security-checklist-factories/', changefreq: 'monthly', priority: 0.7 },
   ],
   robotsTxtOptions: {
     policies: [
