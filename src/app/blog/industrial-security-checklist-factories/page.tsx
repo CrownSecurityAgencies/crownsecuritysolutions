@@ -142,7 +142,7 @@ export default function IndustrialSecurityChecklistFactoriesPage() {
         </div>
         <div style={{ maxWidth: 1160, margin: "0 auto", padding: "0 24px" }}>
           <div style={{ position: "relative", width: "100%", aspectRatio: "16 / 7", minHeight: 220, overflow: "hidden", borderRadius: "14px 14px 0 0" }}>
-            <Image src={heroImage} alt="Industrial security personnel supporting factory operations" fill priority sizes="100vw" style={{ objectFit: "cover" }} />
+            <Image src={heroImage} alt="Industrial security personnel monitoring a factory facility" fill priority sizes="100vw" style={{ objectFit: "cover" }} />
           </div>
         </div>
       </header>
@@ -164,7 +164,8 @@ export default function IndustrialSecurityChecklistFactoriesPage() {
         </section>
 
         <section style={sectionStyle}>
-          <h2 style={h2Style}>Perimeter Security and Restricted Area Access: Start at the Boundary</h2>\n          <ArticleImage src="/images/services/Perimeter_Patrolling/1.webp" alt="Security guard conducting a perimeter patrol around an industrial facility" />
+          <h2 style={h2Style}>Perimeter Security and Restricted Area Access: Start at the Boundary</h2>
+          <ArticleImage src="/images/services/Perimeter_Patrolling/1.webp" alt="Security guard conducting a perimeter patrol around an industrial facility" />
           <p style={pStyle}>Your first line of defence is the edge of your plant. Regular <Link href="/services/perimeter-patrolling-ppe-compliance-industrial-security" style={linkStyle}>perimeter patrolling and PPE compliance</Link> helps keep boundary checks consistent.</p>
           <ol style={{ color: "#46515b", fontSize: "1.05rem", lineHeight: 1.9, paddingLeft: 24 }}>
             <li>Check walls, fences and boundary lights every week. Arrange prompt repairs when you find damage or failed lighting.</li>
@@ -184,7 +185,8 @@ export default function IndustrialSecurityChecklistFactoriesPage() {
         </section>
 
         <section style={sectionStyle}>
-          <h2 style={h2Style}>Material Movement and Gate Pass Verification</h2>\n          <ArticleImage src="/images/services/Industrial Security/2.webp" alt="Industrial security team overseeing factory entry and material movement" />
+          <h2 style={h2Style}>Material Movement and Gate Pass Verification</h2>
+          <ArticleImage src="/images/services/Industrial Security/2.webp" alt="Industrial security team overseeing factory entry and material movement" />
           <p style={pStyle}>Goods move throughout the day, so dispatch and receipt checks need a clear process. Use documented <Link href="/services/gate-pass-and-vehicle-movement-verification-logistics-industrial" style={linkStyle}>gate-pass and vehicle movement verification</Link> to help prevent errors and unauthorised movement.</p>
           <ol start={7} style={{ color: "#46515b", fontSize: "1.05rem", lineHeight: 1.9, paddingLeft: 24 }}>
             <li>Match each gate pass with the goods, quantity and vehicle details before release.</li>
@@ -194,7 +196,8 @@ export default function IndustrialSecurityChecklistFactoriesPage() {
         </section>
 
         <section style={sectionStyle}>
-          <h2 style={h2Style}>A Factory Security Checklist for Theft and Pilferage</h2>\n          <ArticleImage src="/images/services/CCTV_Monitoring/2.webp" alt="CCTV surveillance equipment supporting factory theft prevention and monitoring" />
+          <h2 style={h2Style}>A Factory Security Checklist for Theft and Pilferage</h2>
+          <ArticleImage src="/images/services/CCTV_Monitoring/2.webp" alt="CCTV surveillance equipment supporting factory theft prevention and monitoring" />
           <p style={pStyle}>Pilferage means small losses that can add up over time. A practical <strong>factory security checklist</strong> should include routine stock and exit controls.</p>
           <ol start={10} style={{ color: "#46515b", fontSize: "1.05rem", lineHeight: 1.9, paddingLeft: 24 }}>
             <li>Use documented, consistently applied exit checks in line with company policy and applicable law. Communicate the process clearly to employees.</li>
@@ -213,7 +216,8 @@ export default function IndustrialSecurityChecklistFactoriesPage() {
         </section>
 
         <section style={sectionStyle}>
-          <h2 style={h2Style}>Fire Safety and PPE Compliance at the Gate</h2>\n          <ArticleImage src="/images/services/Fire_Safety/1.webp" alt="Fire safety equipment and emergency preparedness at an industrial site" />
+          <h2 style={h2Style}>Fire Safety and PPE Compliance at the Gate</h2>
+          <ArticleImage src="/images/services/Fire_Safety/1.webp" alt="Fire safety equipment and emergency preparedness at an industrial site" />
           <p style={pStyle}>Security and safety work best together. Make sure guards understand their role in raising alarms and supporting the site's emergency plan.</p>
           <ol start={14} style={{ color: "#46515b", fontSize: "1.05rem", lineHeight: 1.9, paddingLeft: 24 }}>
             <li>Check that fire extinguishers, alarms and emergency routes are inspected and maintained by the responsible safety team. Brief guards on assembly points and evacuation procedures, and practise drills as required by your site plan.</li>
