@@ -5,14 +5,14 @@ import { WHATSAPP_MESSAGE, WHATSAPP_NUMBER } from "@/lib/leadConfig";
 
 const siteUrl = "https://crownsecuritysolutions.com";
 const canonicalPath = "/blog/industrial-security-checklist-factories/";
-const heroImage = "/images/services/updated/service-02.jpg";
+const heroImage = "/images/services/Industrial Security/1.webp";
 
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: "Industrial Security Checklist for Factories: 15 Measures",
+  title: "Stop Factory Theft: 15 Checks | Crown Security Agencies",
   description:
-    "Use this 15-point industrial security checklist to prevent factory theft, improve gate security, verify vehicles and strengthen night patrols and fire safety.",
+    "Protect stock, people and production. Use Crown Security Agencies’ 15-point industrial security checklist for gate checks, patrols, theft prevention and fire safety.",
   keywords: [
     "industrial security checklist",
     "factory security checklist",
@@ -27,17 +27,17 @@ export const metadata: Metadata = {
   openGraph: {
     type: "article",
     url: canonicalPath,
-    title: "Industrial Security Checklist for Factories: 15 Essential Measures",
+    title: "Stop Factory Theft: 15 Checks | Crown Security Agencies",
     description:
       "A practical 15-point factory security checklist covering perimeter protection, access control, gate-pass checks, theft prevention, night patrols and fire safety.",
     siteName: "Crown Security Agencies",
-    images: [{ url: heroImage, alt: "Industrial security personnel supporting factory operations" }],
+    images: [{ url: heroImage, alt: "Industrial security personnel monitoring a factory facility" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Industrial Security Checklist for Factories: 15 Measures",
+    title: "Stop Factory Theft: 15 Checks | Crown Security Agencies",
     description:
-      "Check 15 essential factory security measures to reduce theft risks and improve site safety.",
+      "Protect your factory from avoidable losses. Explore 15 practical security checks from Crown Security Agencies.",
     images: [heroImage],
   },
   robots: { index: true, follow: true },
@@ -164,7 +164,7 @@ export default function IndustrialSecurityChecklistFactoriesPage() {
         </section>
 
         <section style={sectionStyle}>
-          <h2 style={h2Style}>Perimeter Security and Restricted Area Access: Start at the Boundary</h2>
+          <h2 style={h2Style}>Perimeter Security and Restricted Area Access: Start at the Boundary</h2>\n          <ArticleImage src="/images/services/Perimeter_Patrolling/1.webp" alt="Security guard conducting a perimeter patrol around an industrial facility" />
           <p style={pStyle}>Your first line of defence is the edge of your plant. Regular <Link href="/services/perimeter-patrolling-ppe-compliance-industrial-security" style={linkStyle}>perimeter patrolling and PPE compliance</Link> helps keep boundary checks consistent.</p>
           <ol style={{ color: "#46515b", fontSize: "1.05rem", lineHeight: 1.9, paddingLeft: 24 }}>
             <li>Check walls, fences and boundary lights every week. Arrange prompt repairs when you find damage or failed lighting.</li>
@@ -184,7 +184,7 @@ export default function IndustrialSecurityChecklistFactoriesPage() {
         </section>
 
         <section style={sectionStyle}>
-          <h2 style={h2Style}>Material Movement and Gate Pass Verification</h2>
+          <h2 style={h2Style}>Material Movement and Gate Pass Verification</h2>\n          <ArticleImage src="/images/services/Industrial Security/2.webp" alt="Industrial security team overseeing factory entry and material movement" />
           <p style={pStyle}>Goods move throughout the day, so dispatch and receipt checks need a clear process. Use documented <Link href="/services/gate-pass-and-vehicle-movement-verification-logistics-industrial" style={linkStyle}>gate-pass and vehicle movement verification</Link> to help prevent errors and unauthorised movement.</p>
           <ol start={7} style={{ color: "#46515b", fontSize: "1.05rem", lineHeight: 1.9, paddingLeft: 24 }}>
             <li>Match each gate pass with the goods, quantity and vehicle details before release.</li>
@@ -194,7 +194,7 @@ export default function IndustrialSecurityChecklistFactoriesPage() {
         </section>
 
         <section style={sectionStyle}>
-          <h2 style={h2Style}>A Factory Security Checklist for Theft and Pilferage</h2>
+          <h2 style={h2Style}>A Factory Security Checklist for Theft and Pilferage</h2>\n          <ArticleImage src="/images/services/CCTV_Monitoring/2.webp" alt="CCTV surveillance equipment supporting factory theft prevention and monitoring" />
           <p style={pStyle}>Pilferage means small losses that can add up over time. A practical <strong>factory security checklist</strong> should include routine stock and exit controls.</p>
           <ol start={10} style={{ color: "#46515b", fontSize: "1.05rem", lineHeight: 1.9, paddingLeft: 24 }}>
             <li>Use documented, consistently applied exit checks in line with company policy and applicable law. Communicate the process clearly to employees.</li>
@@ -213,7 +213,7 @@ export default function IndustrialSecurityChecklistFactoriesPage() {
         </section>
 
         <section style={sectionStyle}>
-          <h2 style={h2Style}>Fire Safety and PPE Compliance at the Gate</h2>
+          <h2 style={h2Style}>Fire Safety and PPE Compliance at the Gate</h2>\n          <ArticleImage src="/images/services/Fire_Safety/1.webp" alt="Fire safety equipment and emergency preparedness at an industrial site" />
           <p style={pStyle}>Security and safety work best together. Make sure guards understand their role in raising alarms and supporting the site's emergency plan.</p>
           <ol start={14} style={{ color: "#46515b", fontSize: "1.05rem", lineHeight: 1.9, paddingLeft: 24 }}>
             <li>Check that fire extinguishers, alarms and emergency routes are inspected and maintained by the responsible safety team. Brief guards on assembly points and evacuation procedures, and practise drills as required by your site plan.</li>
