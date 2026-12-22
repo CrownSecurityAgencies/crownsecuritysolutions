@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { WHATSAPP_MESSAGE, WHATSAPP_NUMBER } from "@/lib/leadConfig";
 
 const siteUrl = "https://crownsecuritysolutions.com";
 const canonicalPath = "/blog/warehouse-security-checklist-cargo-theft-inventory-loss/";
