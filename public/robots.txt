@@ -1,9 +1,28 @@
-# *
+# General search engine crawlers
 User-agent: *
 Allow: /
 
-# Host
-Host: https://crownsecuritysolutions.com
+# OpenAI search crawler (ChatGPT search)
+User-agent: OAI-SearchBot
+Allow: /
 
-# Sitemaps
+# OpenAI user-triggered page fetches
+User-agent: ChatGPT-User
+Allow: /
+
+# Perplexity search crawler
+User-agent: PerplexityBot
+Allow: /
+
+# Anthropic / Claude search and user-triggered fetches
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+# Keep the existing sitemap declaration
 Sitemap: https://crownsecuritysolutions.com/sitemap-0.xml
+
+# Website host
+Host: https://crownsecuritysolutions.com
