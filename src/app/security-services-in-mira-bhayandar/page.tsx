@@ -79,7 +79,7 @@ const data = {
   "reasons": [
     {
       "title": "Checked and trained guards",
-      "detail": "the service plan emphasises verification, training and professional conduct."
+      "detail": "Prioritise documented screening, role-specific training and courteous conduct when selecting a security provider."
     },
     {
       "title": "Legal adherence",
@@ -126,7 +126,7 @@ const data = {
     },
     {
       "question": "Is a PSARA licence required?",
-      "answer": "the service plan states that private security agencies in India require a current PSARA licence. Ask to see and verify it before appointment."
+      "answer": "Ask the agency for its current PSARA licence and verify that the licence covers the proposed deployment area before signing a contract."
     },
     {
       "question": "What is the difference between armed and unarmed guards?",
