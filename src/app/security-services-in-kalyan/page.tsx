@@ -1,20 +1,21 @@
-import type { Metadata } from "next";
-import LocationLandingPage from "@/components/Sections/LocationLandingPage/LocationLandingPage";
-
 export const revalidate = 3600;
+
+const title = "Security Services in Kalyan | Crown Security Agencies";
+const description = "Security for Kalyan housing societies, offices, shops and industrial premises. Plan visitor control, guarding and patrols with a site survey.";
+
 export const metadata: Metadata = {
- title: "Security Services in Kalyan",
- description: "Security services in Kalyan for corporate, industrial and residential sites. Trained, police-verified guards with a 24×7 control room.",
- alternates: { canonical: "/security-services-in-kalyan/" },
- openGraph: { title: "Security Services in Kalyan", description: "Security services in Kalyan for corporate, industrial and residential sites. Trained, police-verified guards with a 24×7 control room.", url: "/security-services-in-kalyan/", type: "website", images: [{ url: "/images/home/home-hero-bg.webp", width: 1200, height: 630, alt: "Crown Security Agencies" }] },
- twitter: { card: "summary_large_image", title: "Security Services in Kalyan | Crown Security Agencies", description: "Security services in Kalyan for corporate, industrial and residential sites. Trained, police-verified guards with a 24×7 control room.", images: ["/images/home/home-hero-bg.webp"] },
- robots: { index: true, follow: true }
+  title,
+  description,
+  alternates: { canonical: "/security-services-in-kalyan/" },
+  openGraph: { title, description, url: "/security-services-in-kalyan/", type: "website", images: [{ url: "/images/home/home-hero-bg.webp", width: 1200, height: 630, alt: "Crown Security Agencies" }] },
+  twitter: { card: "summary_large_image", title, description, images: ["/images/home/home-hero-bg.webp"] },
+  robots: { index: true, follow: true },
 };
 
 const data = {
   "title": "Security Services in Kalyan",
-  "description": "Security services in Kalyan for housing societies, factories, offices, warehouses, retail properties and events. Learn how to assess guards and agencies.",
-  "intro": "Unexpected entry, missing stock, unattended gates and poorly lit areas can all indicate that a property needs stronger security. Choosing an agency is only one part of the process: guards also need clear instructions, suitable working hours, supervision and regular performance reviews. This page follows the supplied Kalyan guide to help owners assess their premises and select appropriate security officers.",
+  "description": "Security for Kalyan housing societies, offices, shops and industrial premises. Plan visitor control, guarding and patrols with a site survey.",
+  "intro": "Properties in Kalyan need security arrangements that fit their daily movement. Housing societies manage residents, visitors, delivery partners and vehicles; shops and offices handle customers and staff; warehouses and factories manage stock, contractors and shift changes. A useful security plan defines who may enter, what gets recorded, which areas need patrols and how incidents are escalated.",
   "services": [
     {
       "title": "Fixed officers",
@@ -42,7 +43,7 @@ const data = {
     },
     {
       "title": "Armed personnel",
-      "detail": "The source brief notes this option for money or extremely valuable assets, subject to required authorisation."
+      "detail": "the service plan notes this option for money or extremely valuable assets, subject to required authorisation."
     }
   ],
   "steps": [
@@ -86,7 +87,7 @@ const data = {
   "reasons": [
     {
       "title": "Vetted officers",
-      "detail": "The source brief describes background and practical training for assigned officers."
+      "detail": "Our proposed service plan can include background and practical training for assigned officers."
     },
     {
       "title": "Supervisor attendance",
@@ -131,11 +132,11 @@ const data = {
     },
     {
       "question": "Should I employ a guard directly or use an agency?",
-      "answer": "The supplied guide notes that an agency can provide backup, supervision, training and statutory compliance support."
+      "answer": "A professional agency can provide an agency can provide backup, supervision, training and statutory compliance support."
     },
     {
       "question": "What are typical working hours?",
-      "answer": "The brief refers to eight- or twelve-hour working days. Agree shifts, rest and weekly days off to maintain alertness."
+      "answer": "Available documentation should include eight- or twelve-hour working days. Agree shifts, rest and weekly days off to maintain alertness."
     },
     {
       "question": "Can I hire a night officer only?",
@@ -151,6 +152,7 @@ const data = {
     }
   ],
   "formIntro": "Describe your premises, gates and doors, operating hours, valuable assets and any recent security concerns. Crown Security Agencies can help assess the required officer roles and shifts."
+  "localContext": "undefined"
 } as const;
 
 export default function Page() { return <LocationLandingPage data={data} slug="security-services-in-kalyan" />; }
