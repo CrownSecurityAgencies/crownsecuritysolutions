@@ -152,7 +152,7 @@ const data = {
     }
   ],
   "formIntro": "Describe your premises, gates and doors, operating hours, valuable assets and any recent security concerns. Crown Security Agencies can help assess the required officer roles and shifts."
-  "localContext": "undefined"
+  "localContext": "undefined A security company in Kalyan should be able to explain how it will manage the actual entrances, visitor flow, deliveries, patrols and shift handovers at your property. Ask for these duties in the site post orders and review them with the supervisor."
 } as const;
 
 export default function Page() { return <LocationLandingPage data={data} slug="security-services-in-kalyan" />; }
