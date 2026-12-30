@@ -75,7 +75,7 @@ const data = {
   "reasons": [
     {
       "title": "Vetted and trained personnel",
-      "detail": "Our proposed service plan can include personnel checks and practical training for calm, competent site operations."
+      "detail": "Ask the agency to explain its screening, induction and refresher-training process, and how supervisors check performance at each site."
     },
     {
       "title": "Mobile supervision",
