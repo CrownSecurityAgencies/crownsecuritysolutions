@@ -12,6 +12,7 @@ export type LocationPageData = {
   errors: ReadonlyArray<string>;
   faqs: ReadonlyArray<{ question: string; answer: string }>;
   formIntro: string;
+  localContext?: string;
 };
 
 const section: CSSProperties = { maxWidth: "1180px", margin: "0 auto", padding: "64px 24px" };
@@ -35,6 +36,14 @@ export default function LocationLandingPage({ data, slug }: { data: LocationPage
         <h3 style={{ fontSize: "1.12rem", marginBottom: "10px", color: "#171717" }}>{x.title}</h3><p style={{ ...para, marginBottom: 0 }}>{x.detail}</p>
       </article>)}</div>
     </section>
+    {data.localContext && <section style={{ background: "#f7f8fa" }}><div style={section}><h2 style={heading}>Local security considerations</h2><p style={{ ...para, maxWidth: "980px" }}>{data.localContext}</p></div></section>}
+    <section style={{ ...section, paddingTop: 0 }}><h2 style={heading}>Related security services</h2><div style={grid}>
+      <article style={card}><h3 style={{ fontSize: "1.12rem", marginBottom: "8px" }}><a href="/services/industrial-security/">Industrial security</a></h3><p style={{ ...para, marginBottom: 0 }}>Factory access control, perimeter protection and site-specific security procedures.</p></article>
+      <article style={card}><h3 style={{ fontSize: "1.12rem", marginBottom: "8px" }}><a href="/services/logistics-security/">Logistics security</a></h3><p style={{ ...para, marginBottom: 0 }}>Warehouse, loading-area, vehicle and shipment movement security.</p></article>
+      <article style={card}><h3 style={{ fontSize: "1.12rem", marginBottom: "8px" }}><a href="/services/high-end-residential-security/">Residential security</a></h3><p style={{ ...para, marginBottom: 0 }}>Visitor and delivery verification, patrols and residential access management.</p></article>
+      <article style={card}><h3 style={{ fontSize: "1.12rem", marginBottom: "8px" }}><a href="/services/gate-pass-and-vehicle-movement-verification-logistics-industrial/">Gate-pass and vehicle verification</a></h3><p style={{ ...para, marginBottom: 0 }}>Document checks and entry-exit records for goods and vehicles.</p></article>
+      <article style={card}><h3 style={{ fontSize: "1.12rem", marginBottom: "8px" }}><a href="/services/access-control-management/">Access control management</a></h3><p style={{ ...para, marginBottom: 0 }}>Visitor registration, identity checks and controlled entry procedures.</p></article>
+    </div></section>
     <section style={{ background: "#f7f8fa" }}><div style={section}><h2 style={heading}>How to choose the right security service</h2>
       <div style={{ display: "grid", gap: "22px" }}>{data.steps.map((x,i) => <article key={x.title} style={{ display: "grid", gridTemplateColumns: "54px 1fr", gap: "16px" }}>
         <div aria-hidden="true" style={{ width: 46, height: 46, borderRadius: "50%", background: "#e5282f", color: "#fff", display: "grid", placeItems: "center", fontWeight: 700 }}>{i+1}</div>

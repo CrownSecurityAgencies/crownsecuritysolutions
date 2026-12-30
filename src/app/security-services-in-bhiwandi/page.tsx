@@ -1,20 +1,21 @@
-import type { Metadata } from "next";
-import LocationLandingPage from "@/components/Sections/LocationLandingPage/LocationLandingPage";
-
 export const revalidate = 3600;
+
+const title = "Bhiwandi Warehouse Security | Crown Security Agencies";
+const description = "Secure Bhiwandi warehouses, godowns and factories with planned gate checks, vehicle records and trained guarding. Request a site assessment.";
+
 export const metadata: Metadata = {
- title: "Security Services in Bhiwandi",
- description: "Security services in Bhiwandi for warehouses and industrial sites. Trained, police-verified guards with 24×7 support. Get a free site review.",
- alternates: { canonical: "/security-services-in-bhiwandi/" },
- openGraph: { title: "Security Services in Bhiwandi", description: "Security services in Bhiwandi for warehouses and industrial sites. Trained, police-verified guards with 24×7 support. Get a free site review.", url: "/security-services-in-bhiwandi/", type: "website", images: [{ url: "/images/home/home-hero-bg.webp", width: 1200, height: 630, alt: "Crown Security Agencies" }] },
- twitter: { card: "summary_large_image", title: "Security Services in Bhiwandi | Crown Security Agencies", description: "Security services in Bhiwandi for warehouses and industrial sites. Trained, police-verified guards with 24×7 support. Get a free site review.", images: ["/images/home/home-hero-bg.webp"] },
- robots: { index: true, follow: true }
+  title,
+  description,
+  alternates: { canonical: "/security-services-in-bhiwandi/" },
+  openGraph: { title, description, url: "/security-services-in-bhiwandi/", type: "website", images: [{ url: "/images/home/home-hero-bg.webp", width: 1200, height: 630, alt: "Crown Security Agencies" }] },
+  twitter: { card: "summary_large_image", title, description, images: ["/images/home/home-hero-bg.webp"] },
+  robots: { index: true, follow: true },
 };
 
 const data = {
-  "title": "Security Services in Bhiwandi",
-  "description": "Crown Security Agencies helps businesses in Bhiwandi plan security for factories, godowns, warehouses, housing societies, offices and events.",
-  "intro": "Bhiwandi is a major industrial and logistics centre, so godowns need stock protection, factories need shift-aware access control and housing societies need reliable night security. Professional security combines trained personnel, clear procedures, supervision and accountability—not simply a person at the gate. Use this guide to assess your risks, compare providers and agree on a service that fits your premises.",
+  "title": "Warehouse & Factory Security in Bhiwandi",
+  "description": "Secure Bhiwandi warehouses, godowns and factories with planned gate checks, vehicle records and trained guarding. Request a site assessment.",
+  "intro": "Bhiwandi’s warehouse, godown and manufacturing operations depend on controlled vehicle movement, accurate dispatch records and protection across every shift. A security plan should cover truck entry, loading and unloading points, stock areas, contractor access and night-time patrols. Housing societies, offices and showrooms have different needs, so staffing and post orders should be matched to each property rather than using a one-size-fits-all arrangement.",
   "services": [
     {
       "title": "Factory and industrial security",
@@ -74,7 +75,7 @@ const data = {
   "reasons": [
     {
       "title": "Vetted and trained personnel",
-      "detail": "The source brief describes personnel checks and practical training for calm, competent site operations."
+      "detail": "Ask the agency to explain its screening, induction and refresher-training process, and how supervisors check performance at each site."
     },
     {
       "title": "Mobile supervision",
@@ -139,6 +140,7 @@ const data = {
     }
   ],
   "formIntro": "Tell us whether the property is a factory, godown, warehouse, society or office, along with entry points, operating hours and key concerns. This helps Crown Security Agencies assess the site and prepare a suitable proposal."
+  "localContext": "undefined When comparing warehouse security in Bhiwandi, ask each provider to explain its gate-pass checks, truck entry records, loading-bay supervision and night patrol reporting. For a factory or godown, request a site-specific plan rather than a standard guard count."
 } as const;
 
 export default function Page() { return <LocationLandingPage data={data} slug="security-services-in-bhiwandi" />; }

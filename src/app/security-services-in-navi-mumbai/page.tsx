@@ -1,20 +1,21 @@
-import type { Metadata } from "next";
-import LocationLandingPage from "@/components/Sections/LocationLandingPage/LocationLandingPage";
-
 export const revalidate = 3600;
+
+const title = "Security Services in Navi Mumbai | Crown Security Agencies";
+const description = "Security for Navi Mumbai corporate parks, logistics facilities, societies and industrial sites. Request a tailored site security assessment.";
+
 export const metadata: Metadata = {
- title: "Security Services in Navi Mumbai",
- description: "Security services in Navi Mumbai for corporate parks, warehouses, societies and malls. Police-verified guards with 24×7 support.",
- alternates: { canonical: "/security-services-in-navi-mumbai/" },
- openGraph: { title: "Security Services in Navi Mumbai", description: "Security services in Navi Mumbai for corporate parks, warehouses, societies and malls. Police-verified guards with 24×7 support.", url: "/security-services-in-navi-mumbai/", type: "website", images: [{ url: "/images/home/home-hero-bg.webp", width: 1200, height: 630, alt: "Crown Security Agencies" }] },
- twitter: { card: "summary_large_image", title: "Security Services in Navi Mumbai | Crown Security Agencies", description: "Security services in Navi Mumbai for corporate parks, warehouses, societies and malls. Police-verified guards with 24×7 support.", images: ["/images/home/home-hero-bg.webp"] },
- robots: { index: true, follow: true }
+  title,
+  description,
+  alternates: { canonical: "/security-services-in-navi-mumbai/" },
+  openGraph: { title, description, url: "/security-services-in-navi-mumbai/", type: "website", images: [{ url: "/images/home/home-hero-bg.webp", width: 1200, height: 630, alt: "Crown Security Agencies" }] },
+  twitter: { card: "summary_large_image", title, description, images: ["/images/home/home-hero-bg.webp"] },
+  robots: { index: true, follow: true },
 };
 
 const data = {
   "title": "Security Services in Navi Mumbai",
-  "description": "Security services in Navi Mumbai for business, industry, education, hotels, leisure, high-value property, events and VIP protection.",
-  "intro": "Security requirements vary by location, opening hours and the people using a property. The supplied Navi Mumbai brief covers corporate parks, industry, logistics, high-value property, education, leisure, events, technology support and VIP protection. It also explains how to assess licensing, screening, site surveys, quotations and ongoing monitoring. The brief states Crown Security Agencies was founded in 1997 and operates across multiple states; confirm current company figures and documents before publishing any updated claims.",
+  "description": "Security for Navi Mumbai corporate parks, logistics facilities, societies and industrial sites. Request a tailored site security assessment.",
+  "intro": "Navi Mumbai properties can range from corporate offices and residential communities to warehouses, logistics operations and industrial facilities. Each environment has a different pattern of visitors, vehicles, contractors and valuable assets. A suitable security plan should map entry points, operating hours, emergency routes, restricted zones and reporting responsibilities before assigning guards or patrols.",
   "services": [
     {
       "title": "Business and corporate parks",
@@ -56,7 +57,7 @@ const data = {
     },
     {
       "title": "Confirm licence and legal compliance",
-      "detail": "Check a current state PSARA licence for the correct operating area. The brief also discusses Maharashtra’s Private Security Guards legislation and relevant board registration or exemption requirements for applicable deployments; seek specialist advice where needed."
+      "detail": "Check a current state PSARA licence for the correct operating area. A security plan also discusses Maharashtra’s Private Security Guards legislation and relevant board registration or exemption requirements for applicable deployments; seek specialist advice where needed."
     },
     {
       "title": "Check screening and training",
@@ -72,7 +73,7 @@ const data = {
     },
     {
       "title": "Define oversight and monitoring",
-      "detail": "Agree attendance checks, patrol monitoring, incident reporting, contact points and inspection frequency. The supplied brief describes digital attendance, GPS movement tracking, a 24-hour central control room and unannounced night inspections."
+      "detail": "Agree how attendance, patrols and incidents will be recorded, who reviews the reports, how supervisors inspect the site and whom the client should contact when an issue arises."
     },
     {
       "title": "Assess VIP requirements where relevant",
@@ -82,15 +83,15 @@ const data = {
   "reasons": [
     {
       "title": "Experience",
-      "detail": "The source brief states that Crown Security Agencies has offered security services since 1997."
+      "detail": "Crown Security Agencies has provided security services since 1997."
     },
     {
       "title": "Compliance evidence",
-      "detail": "The brief refers to PSARA licences, including a Navi Mumbai state licence, and ISO certification; request current copies for verification."
+      "detail": "Available documentation should include PSARA licences, including a Navi Mumbai state licence, and ISO certification; request current copies for verification."
     },
     {
       "title": "Range of services",
-      "detail": "The brief covers security, VIP and escorted services, CCTV and fire-exercise support."
+      "detail": "Security planning can cover security, VIP and escorted services, CCTV and fire-exercise support."
     },
     {
       "title": "Structured process",
@@ -102,7 +103,7 @@ const data = {
     },
     {
       "title": "Monitoring and control",
-      "detail": "The brief describes digital attendance, GPS tracking, central control-room oversight and night inspections."
+      "detail": "A structured reporting process and regular supervisory reviews help clients monitor service delivery."
     }
   ],
   "errors": [
@@ -115,27 +116,27 @@ const data = {
   "faqs": [
     {
       "question": "What types of security services are available in Navi Mumbai?",
-      "answer": "The brief covers business, industrial, logistics, residential, education, leisure, event, technology-support and VIP protection requirements."
+      "answer": "Security planning can cover business, industrial, logistics, residential, education, leisure, event, technology-support and VIP protection requirements."
     },
     {
       "question": "Does a PSARA licence cover every state?",
-      "answer": "The source brief notes that a licence for one state does not automatically extend to other states. Check the licence for the deployment area."
+      "answer": "A PSARA licence is state-specific; verify that the agency holds the required licence for the state where the service will be delivered."
     },
     {
       "question": "What additional Maharashtra compliance may apply?",
-      "answer": "The brief discusses the Maharashtra Private Security Guards (Regulation of Employment and Welfare) Act and relevant Security Guards Board registration or exemptions for applicable sites. Confirm current applicability with a qualified compliance adviser."
+      "answer": "Applicable requirements may include the Maharashtra Private Security Guards (Regulation of Employment and Welfare) Act and relevant Security Guards Board registration or exemptions for applicable sites. Confirm current applicability with a qualified compliance adviser."
     },
     {
       "question": "Can you provide VIP security?",
-      "answer": "The brief describes close protection for meetings, public engagements, airport, hotel and transport. Share the person’s schedule, routes, exposure and specific concerns for assessment."
+      "answer": "The service plan may include close protection for meetings, public engagements, airport, hotel and transport. Share the person’s schedule, routes, exposure and specific concerns for assessment."
     },
     {
       "question": "Do you provide CCTV and alarm support?",
-      "answer": "The source brief lists CCTV, alarm call-out, access control, fire safety and emergency-procedure support."
+      "answer": "Available support may include CCTV, alarm call-out, access control, fire safety and emergency-procedure support."
     },
     {
       "question": "How is guard attendance monitored?",
-      "answer": "The brief describes digital attendance, GPS movement tracking, central control-room oversight and unannounced night inspections."
+      "answer": "The service plan may include digital attendance, GPS movement tracking, central control-room oversight and unannounced night inspections."
     },
     {
       "question": "What should a security quotation include?",
@@ -147,6 +148,7 @@ const data = {
     }
   ],
   "formIntro": "Tell us the property type, operating hours, site location, entry points and whether you need guarding, technology support, event or VIP protection. We can assess the scope and prepare a proposal."
+  "localContext": "undefined When comparing security companies in Navi Mumbai, ask how the proposed team will manage corporate visitors, warehouse vehicles, restricted areas and shift handovers. The service plan should define attendance checks, incident reporting and the supervisor responsible for your site."
 } as const;
 
 export default function Page() { return <LocationLandingPage data={data} slug="security-services-in-navi-mumbai" />; }

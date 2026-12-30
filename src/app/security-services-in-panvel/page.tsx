@@ -1,20 +1,21 @@
-import type { Metadata } from "next";
-import LocationLandingPage from "@/components/Sections/LocationLandingPage/LocationLandingPage";
-
 export const revalidate = 3600;
+
+const title = "Security Services in Panvel | Crown Security Agencies";
+const description = "Plan security for Panvel homes, offices, warehouses and industrial sites with access control, patrols and supervised guarding. Request a site survey.";
+
 export const metadata: Metadata = {
- title: "Security Services in Panvel",
- description: "Security services in Panvel for industrial, logistics and residential sites. PSARA-licensed, police-verified guards. Request a free site review.",
- alternates: { canonical: "/security-services-in-panvel/" },
- openGraph: { title: "Security Services in Panvel", description: "Security services in Panvel for industrial, logistics and residential sites. PSARA-licensed, police-verified guards. Request a free site review.", url: "/security-services-in-panvel/", type: "website", images: [{ url: "/images/home/home-hero-bg.webp", width: 1200, height: 630, alt: "Crown Security Agencies" }] },
- twitter: { card: "summary_large_image", title: "Security Services in Panvel | Crown Security Agencies", description: "Security services in Panvel for industrial, logistics and residential sites. PSARA-licensed, police-verified guards. Request a free site review.", images: ["/images/home/home-hero-bg.webp"] },
- robots: { index: true, follow: true }
+  title,
+  description,
+  alternates: { canonical: "/security-services-in-panvel/" },
+  openGraph: { title, description, url: "/security-services-in-panvel/", type: "website", images: [{ url: "/images/home/home-hero-bg.webp", width: 1200, height: 630, alt: "Crown Security Agencies" }] },
+  twitter: { card: "summary_large_image", title, description, images: ["/images/home/home-hero-bg.webp"] },
+  robots: { index: true, follow: true },
 };
 
 const data = {
-  "title": "Best Security Services in Panvel",
-  "description": "Explore how to assess security services in Panvel for housing societies, factories, warehouses, offices, retail premises and events with Crown Security Agencies.",
-  "intro": "Security issues often begin with small oversights: an unlocked gate, an unattended post or a visitor entering without being questioned. Security services combine personnel and processes to protect property, stock and occupants through visitor control, monitoring and incident management. This guide follows the supplied Panvel brief to help property owners compare agencies and avoid common selection mistakes.",
+  "title": "Security Services in Panvel",
+  "description": "Plan security for Panvel homes, offices, warehouses and industrial sites with access control, patrols and supervised guarding. Request a site survey.",
+  "intro": "Security planning in Panvel should reflect how each property is used. Residential communities need courteous visitor and delivery management; offices need controlled reception and staff access; warehouses and industrial premises need vehicle checks, material records and patrol coverage. The right plan starts with a site walk-through, a clear list of posts and written procedures for routine duties and emergencies.",
   "services": [
     {
       "title": "Domestic and residential security",
@@ -82,7 +83,7 @@ const data = {
   "reasons": [
     {
       "title": "Police-checked and trained personnel",
-      "detail": "The supplied brief describes police checks, medical screening and training before deployment."
+      "detail": "Ask for details of personnel screening, medical fitness checks and role-specific training before deployment."
     },
     {
       "title": "Active management",
@@ -98,7 +99,7 @@ const data = {
     },
     {
       "title": "Statutory compliance",
-      "detail": "The brief highlights adherence to statutory requirements and organised records."
+      "detail": "Key requirements include adherence to statutory requirements and organised records."
     },
     {
       "title": "Tailored deployment",
@@ -133,7 +134,7 @@ const data = {
     },
     {
       "question": "What types of premises can be secured?",
-      "answer": "The brief covers housing societies, factories, warehouses, offices, IT companies, schools, hospitals, retail premises and events."
+      "answer": "Security planning can cover housing societies, factories, warehouses, offices, IT companies, schools, hospitals, retail premises and events."
     },
     {
       "question": "How can I compare quotations?",
@@ -141,7 +142,7 @@ const data = {
     },
     {
       "question": "Are armed guards always required?",
-      "answer": "No. The supplied brief says unarmed personnel are typically suitable; armed personnel are considered only for higher-threat situations with appropriate authorisation."
+      "answer": "No. In many cases, unarmed personnel are typically suitable; armed personnel are considered only for higher-threat situations with appropriate authorisation."
     },
     {
       "question": "What happens if a guard is absent?",
@@ -153,6 +154,7 @@ const data = {
     }
   ],
   "formIntro": "Share your property type, opening hours, number of entry points and the main assets or risks to protect. Crown Security Agencies can assess the premises and prepare a security plan and quotation."
+  "localContext": "undefined When comparing a security agency in Panvel, ask for a property survey and a written deployment plan. It should identify visitor procedures, vehicle entry checks, patrol routes, supervisor visits and replacement cover for the shifts your premises operate."
 } as const;
 
 export default function Page() { return <LocationLandingPage data={data} slug="security-services-in-panvel" />; }
