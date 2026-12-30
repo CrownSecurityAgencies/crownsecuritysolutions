@@ -43,7 +43,7 @@ const data = {
     },
     {
       "title": "Armed personnel",
-      "detail": "the service plan notes this option for money or extremely valuable assets, subject to required authorisation."
+      "detail": "Armed guarding should only be considered after a documented risk assessment and confirmation of all required authorisations."
     }
   ],
   "steps": [
@@ -87,7 +87,7 @@ const data = {
   "reasons": [
     {
       "title": "Vetted officers",
-      "detail": "Our proposed service plan can include background and practical training for assigned officers."
+      "detail": "Ask how personnel are screened, inducted and trained for the duties and risks at your property."
     },
     {
       "title": "Supervisor attendance",
