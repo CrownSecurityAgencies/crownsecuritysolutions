@@ -120,7 +120,7 @@ const data = {
     },
     {
       "question": "Does a PSARA licence cover every state?",
-      "answer": "the service plan notes that a licence for one state does not automatically extend to other states. Check the licence for the deployment area."
+      "answer": "A PSARA licence is state-specific; verify that the agency holds the required licence for the state where the service will be delivered."
     },
     {
       "question": "What additional Maharashtra compliance may apply?",
