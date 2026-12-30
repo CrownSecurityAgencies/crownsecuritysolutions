@@ -1,20 +1,21 @@
-import type { Metadata } from "next";
-import LocationLandingPage from "@/components/Sections/LocationLandingPage/LocationLandingPage";
-
 export const revalidate = 3600;
+
+const title = "Security Services in Mira Bhayandar | Crown Security Agencies";
+const description = "Security for Mira Bhayandar societies, offices, retail spaces and industrial sites. Arrange visitor control, night guarding and a site assessment.";
+
 export const metadata: Metadata = {
- title: "Security Services in Mira Bhayandar",
- description: "Security services in Mira Bhayandar for societies, offices and industrial units. PSARA-licensed, police-verified guards. Free site review.",
- alternates: { canonical: "/security-services-in-mira-bhayandar/" },
- openGraph: { title: "Security Services in Mira Bhayandar", description: "Security services in Mira Bhayandar for societies, offices and industrial units. PSARA-licensed, police-verified guards. Free site review.", url: "/security-services-in-mira-bhayandar/", type: "website", images: [{ url: "/images/home/home-hero-bg.webp", width: 1200, height: 630, alt: "Crown Security Agencies" }] },
- twitter: { card: "summary_large_image", title: "Security Services in Mira Bhayandar | Crown Security Agencies", description: "Security services in Mira Bhayandar for societies, offices and industrial units. PSARA-licensed, police-verified guards. Free site review.", images: ["/images/home/home-hero-bg.webp"] },
- robots: { index: true, follow: true }
+  title,
+  description,
+  alternates: { canonical: "/security-services-in-mira-bhayandar/" },
+  openGraph: { title, description, url: "/security-services-in-mira-bhayandar/", type: "website", images: [{ url: "/images/home/home-hero-bg.webp", width: 1200, height: 630, alt: "Crown Security Agencies" }] },
+  twitter: { card: "summary_large_image", title, description, images: ["/images/home/home-hero-bg.webp"] },
+  robots: { index: true, follow: true },
 };
 
 const data = {
   "title": "Security Services in Mira Bhayandar",
-  "description": "Guidance on selecting security services in Mira Bhayandar, including guard checks, licensing, supervision, replacement planning and property-specific services.",
-  "intro": "A good security arrangement protects people and property through trained guards, clear procedures and reliable supervision. The supplied Mira Bhayandar brief explains how to check an agency’s licence, verify guards, compare quotations and ensure that replacement personnel are available. It also highlights the importance of courteous, professional guards for societies, offices, factories and public-facing properties.",
+  "description": "Security for Mira Bhayandar societies, offices, retail spaces and industrial sites. Arrange visitor control, night guarding and a site assessment.",
+  "intro": "Mira Bhayandar includes residential communities and busy public-facing premises where security staff must combine alertness with courteous communication. Housing societies need consistent visitor, delivery and vehicle checks; retail spaces need customer-area awareness; offices and industrial sites need controlled access, incident records and suitable after-hours coverage. Security duties should be documented so residents, employees and visitors receive a consistent process.",
   "services": [
     {
       "title": "Housing societies",
@@ -78,11 +79,11 @@ const data = {
   "reasons": [
     {
       "title": "Checked and trained guards",
-      "detail": "The source brief emphasises verification, training and professional conduct."
+      "detail": "the service plan emphasises verification, training and professional conduct."
     },
     {
       "title": "Legal adherence",
-      "detail": "The brief highlights licensing and statutory compliance as essential checks."
+      "detail": "Key requirements include licensing and statutory compliance as essential checks."
     },
     {
       "title": "Effective supervision",
@@ -125,7 +126,7 @@ const data = {
     },
     {
       "question": "Is a PSARA licence required?",
-      "answer": "The supplied brief states that private security agencies in India require a current PSARA licence. Ask to see and verify it before appointment."
+      "answer": "the service plan states that private security agencies in India require a current PSARA licence. Ask to see and verify it before appointment."
     },
     {
       "question": "What is the difference between armed and unarmed guards?",
@@ -133,7 +134,7 @@ const data = {
     },
     {
       "question": "Do guards undergo police checks?",
-      "answer": "The brief recommends checking identity, address and police verification procedures. Ask the agency for details of its process."
+      "answer": "It is important to checking identity, address and police verification procedures. Ask the agency for details of its process."
     },
     {
       "question": "What happens if a guard is unavailable?",
@@ -141,7 +142,7 @@ const data = {
     },
     {
       "question": "Can security be arranged for a temporary event?",
-      "answer": "The brief includes temporary coverage for weddings, exhibitions and functions. Share the event dates, attendance and timings."
+      "answer": "Services can include temporary coverage for weddings, exhibitions and functions. Share the event dates, attendance and timings."
     },
     {
       "question": "How many guards does a property need?",
@@ -153,10 +154,11 @@ const data = {
     },
     {
       "question": "Why choose Crown Security Agencies?",
-      "answer": "The source brief highlights verified and trained guards, compliance, supervision, replacement planning, customised services and clear pricing."
+      "answer": "Important service considerations include verified and trained guards, compliance, supervision, replacement planning, customised services and clear pricing."
     }
   ],
   "formIntro": "Tell us your property type, number of guards and shifts, entry points and security concerns. Crown Security Agencies can review the requirement and recommend a suitable service."
+  "localContext": "undefined"
 } as const;
 
 export default function Page() { return <LocationLandingPage data={data} slug="security-services-in-mira-bhayandar" />; }
