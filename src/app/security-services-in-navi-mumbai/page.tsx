@@ -148,7 +148,7 @@ const data = {
     }
   ],
   "formIntro": "Tell us the property type, operating hours, site location, entry points and whether you need guarding, technology support, event or VIP protection. We can assess the scope and prepare a proposal."
-  "localContext": "undefined"
+  "localContext": "undefined When comparing security companies in Navi Mumbai, ask how the proposed team will manage corporate visitors, warehouse vehicles, restricted areas and shift handovers. The service plan should define attendance checks, incident reporting and the supervisor responsible for your site."
 } as const;
 
 export default function Page() { return <LocationLandingPage data={data} slug="security-services-in-navi-mumbai" />; }
