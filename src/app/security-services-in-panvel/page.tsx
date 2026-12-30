@@ -83,7 +83,7 @@ const data = {
   "reasons": [
     {
       "title": "Police-checked and trained personnel",
-      "detail": "The service plan can include police checks, medical screening and training before deployment."
+      "detail": "Ask for details of personnel screening, medical fitness checks and role-specific training before deployment."
     },
     {
       "title": "Active management",
