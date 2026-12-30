@@ -154,7 +154,7 @@ const data = {
     }
   ],
   "formIntro": "Share your property type, opening hours, number of entry points and the main assets or risks to protect. Crown Security Agencies can assess the premises and prepare a security plan and quotation."
-  "localContext": "undefined"
+  "localContext": "undefined When comparing a security agency in Panvel, ask for a property survey and a written deployment plan. It should identify visitor procedures, vehicle entry checks, patrol routes, supervisor visits and replacement cover for the shifts your premises operate."
 } as const;
 
 export default function Page() { return <LocationLandingPage data={data} slug="security-services-in-panvel" />; }
