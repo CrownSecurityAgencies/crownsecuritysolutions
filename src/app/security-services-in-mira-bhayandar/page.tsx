@@ -1,6 +1,6 @@
 export const revalidate = 3600;
 
-const title = "Security Services in Mira Bhayandar | Crown Security Agencies";
+const title = "Security Services Mira Bhayandar | Crown Security Agencies";
 const description = "Security for Mira Bhayandar societies, offices, retail spaces and industrial sites. Arrange visitor control, night guarding and a site assessment.";
 
 export const metadata: Metadata = {
