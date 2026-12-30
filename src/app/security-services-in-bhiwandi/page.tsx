@@ -1,6 +1,6 @@
 export const revalidate = 3600;
 
-const title = "Warehouse & Factory Security in Bhiwandi | Crown Security Agencies";
+const title = "Bhiwandi Warehouse Security | Crown Security Agencies";
 const description = "Secure Bhiwandi warehouses, godowns and factories with planned gate checks, vehicle records and trained guarding. Request a site assessment.";
 
 export const metadata: Metadata = {
