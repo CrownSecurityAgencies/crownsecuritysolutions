@@ -73,7 +73,7 @@ const data = {
     },
     {
       "title": "Define oversight and monitoring",
-      "detail": "Agree attendance checks, patrol monitoring, incident reporting, contact points and inspection frequency. The service plan can include digital attendance, GPS movement tracking, a 24-hour central control room and unannounced night inspections."
+      "detail": "Agree how attendance, patrols and incidents will be recorded, who reviews the reports, how supervisors inspect the site and whom the client should contact when an issue arises."
     },
     {
       "title": "Assess VIP requirements where relevant",
@@ -83,7 +83,7 @@ const data = {
   "reasons": [
     {
       "title": "Experience",
-      "detail": "Crown Security Agencies' company information states that Crown Security Agencies has offered security services since 1997."
+      "detail": "Crown Security Agencies has provided security services since 1997."
     },
     {
       "title": "Compliance evidence",
@@ -103,7 +103,7 @@ const data = {
     },
     {
       "title": "Monitoring and control",
-      "detail": "The service plan may include digital attendance, GPS tracking, central control-room oversight and night inspections."
+      "detail": "A structured reporting process and regular supervisory reviews help clients monitor service delivery."
     }
   ],
   "errors": [
