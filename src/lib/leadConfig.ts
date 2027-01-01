@@ -29,11 +29,37 @@ export const JOB_SEEKER_OPTION = "Applying for a job at Crown";
 // LEADS_SHEET_ID in the server environment overrides this.
 export const LEADS_SHEET_ID = "1OH-YkaySJODCmEaf7Mq3N-EX11LH149g_NP_4XxZx-8";
 export const LEADS_TAB = "Leads";
+// Keep the default new-sheet layout aligned with the current Leads tracker.
 export const LEADS_HEADER = [
-  "Date-time (IST)", "Source", "Page URL", "Service", "Name", "Company / Society", "Mobile", "Email",
-  "City", "Site type", "Guards needed", "Timeline", "utm_source", "utm_medium", "utm_campaign",
-  "utm_content", "Lead owner", "First call time", "Score", "Survey date", "Proposal date", "Status", "Notes",
-  "utm_id", "Alert sent", "Lead source", "Referrer", "Landing page",
+  "Date-time (IST)",
+  "Source",
+  "Page URL",
+  "Service",
+  "Name",
+  "Company / Society",
+  "Mobile",
+  "Email",
+  "City",
+  "Site type",
+  "Guards needed",
+  "Timeline",
+  "utm_source",
+  "utm_medium",
+  "utm_campaign",
+  "utm_content",
+  "",
+  "Status",
+  "Notes",
+  "Lead owner",
+  "First call time",
+  "Score",
+  "Survey date",
+  "Proposal date",
+  "utm_id",
+  "Alert sent",
+  "Lead source",
+  "Referrer",
+  "Landing page"
 ];
 
 // Set in sessionStorage by a successful form submit; the thank-you page reads it
