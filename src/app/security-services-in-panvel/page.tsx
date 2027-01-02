@@ -1,3 +1,6 @@
+import type { Metadata } from "next";
+import LocationLandingPage from "@/components/Sections/LocationLandingPage/LocationLandingPage";
+
 export const revalidate = 3600;
 
 const title = "Security Services in Panvel | Crown Security Agencies";
@@ -153,8 +156,8 @@ const data = {
       "answer": "Share the property type and requirements, arrange a property survey, review the proposed security plan and quotation, then agree deployment and ongoing monitoring."
     }
   ],
-  "formIntro": "Share your property type, opening hours, number of entry points and the main assets or risks to protect. Crown Security Agencies can assess the premises and prepare a security plan and quotation."
-  "localContext": "undefined When comparing a security agency in Panvel, ask for a property survey and a written deployment plan. It should identify visitor procedures, vehicle entry checks, patrol routes, supervisor visits and replacement cover for the shifts your premises operate."
+  "formIntro": "Share your property type, opening hours, number of entry points and the main assets or risks to protect. Crown Security Agencies can assess the premises and prepare a security plan and quotation.",
+  "localContext": "When comparing a security agency in Panvel, ask for a property survey and a written deployment plan. It should identify visitor procedures, vehicle entry checks, patrol routes, supervisor visits and replacement cover for the shifts your premises operate."
 } as const;
 
 export default function Page() { return <LocationLandingPage data={data} slug="security-services-in-panvel" />; }

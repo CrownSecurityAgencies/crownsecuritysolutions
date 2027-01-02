@@ -1,3 +1,6 @@
+import type { Metadata } from "next";
+import LocationLandingPage from "@/components/Sections/LocationLandingPage/LocationLandingPage";
+
 export const revalidate = 3600;
 
 const title = "Mira Bhayandar Security Services | Crown Security Agencies";
@@ -157,8 +160,8 @@ const data = {
       "answer": "Important service considerations include verified and trained guards, compliance, supervision, replacement planning, customised services and clear pricing."
     }
   ],
-  "formIntro": "Tell us your property type, number of guards and shifts, entry points and security concerns. Crown Security Agencies can review the requirement and recommend a suitable service."
-  "localContext": "undefined When choosing a security agency in Mira Bhayandar, compare its visitor-management process, guard screening, supervisor checks and replacement arrangements. Ask for a written plan that suits your society, office, shop or industrial property."
+  "formIntro": "Tell us your property type, number of guards and shifts, entry points and security concerns. Crown Security Agencies can review the requirement and recommend a suitable service.",
+  "localContext": "When choosing a security agency in Mira Bhayandar, compare its visitor-management process, guard screening, supervisor checks and replacement arrangements. Ask for a written plan that suits your society, office, shop or industrial property."
 } as const;
 
 export default function Page() { return <LocationLandingPage data={data} slug="security-services-in-mira-bhayandar" />; }
