@@ -9,7 +9,7 @@ const heroImage = "/images/home/services/Logistics Security.webp";
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: "Logistics Security SOP: Cargo & Transport Guide | Crown",
+  title: "Logistics Security SOP | Crown Security Agencies",
   description: "Build a practical logistics security SOP for warehouse dispatch, driver checks, cargo tracking, delivery shortages and monthly security KPIs.",
   keywords: [
     "logistics security SOP",
@@ -24,14 +24,14 @@ export const metadata: Metadata = {
   openGraph: {
     type: "article",
     url: canonicalPath,
-    title: "Logistics Security SOP: Cargo & Transport Guide | Crown",
+    title: "Logistics Security SOP | Crown Security Agencies",
     description: "A practical SOP for shipment approvals, Indian transport documents, truck tracking, shortage response and logistics security KPIs.",
     siteName: "Crown Security Agencies",
     images: [{ url: heroImage, alt: "Logistics security operations for warehouse dispatch and cargo transport" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Logistics Security SOP: Cargo & Transport Guide | Crown",
+    title: "Logistics Security SOP | Crown Security Agencies",
     description: "A practical SOP for shipment approvals, truck tracking, shortage response and cargo protection.",
     images: [heroImage],
   },
