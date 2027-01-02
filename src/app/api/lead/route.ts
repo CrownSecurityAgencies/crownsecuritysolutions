@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import GoogleSheetsService from "@/lib/google-services/sheets";
 import { sendLeadEmail } from "@/lib/leads/notify";
 import { leadSource } from "@/lib/leads/leadSource";
+import { mapLeadSheetRow } from "@/lib/leads/sheetRow";
 import {
   JOB_SEEKER_OPTION,
   LEAD_CITIES,
@@ -87,26 +88,43 @@ export async function POST(request: NextRequest) {
     hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false,
   });
 
-  // Fills the columns up to utm_content, plus utm_id (X), and Lead source / Referrer / Landing page (Z–AB).
-  // The team fills Lead owner → Notes by hand; the alert script ticks "Alert sent" (Y).
-  // Written with valueInputOption RAW, so nothing is ever read as a formula.
-  const row = [
-    timestamp, "Website", lead.page, lead.service, lead.name, lead.company, lead.mobile, lead.email,
-    lead.city, lead.siteType, lead.guards, lead.timeline,
-    lead.utm_source, lead.utm_medium, lead.utm_campaign, lead.utm_content,
-    "", "", "", "", "", "", "", // Lead owner … Notes (team columns)
-    lead.utm_id,
-    "", // Alert sent (ticked by the alert script)
-    source, lead.referrer, landing,
-  ];
+  // Map website data by the current tracker headers so inserted/reordered columns
+  // cannot shift attribution into Alert sent or overwrite team-managed fields.
+  const values = {
+    "Date-time (IST)": timestamp,
+    "Source": "Website",
+    "Page URL": lead.page,
+    "Service": lead.service,
+    "Name": lead.name,
+    "Company / Society": lead.company,
+    "Mobile": lead.mobile,
+    "Email": lead.email,
+    "City": lead.city,
+    "Site type": lead.siteType,
+    "Guards needed": lead.guards,
+    "Timeline": lead.timeline,
+    "utm_source": lead.utm_source,
+    "utm_medium": lead.utm_medium,
+    "utm_campaign": lead.utm_campaign,
+    "utm_content": lead.utm_content,
+    "utm_id": lead.utm_id,
+    "Lead source": source,
+    "Referrer": lead.referrer,
+    "Landing page": landing,
+  };
 
   // 1. Google Sheet. The lead is only acknowledged once it is saved here.
   try {
     const sheets = new GoogleSheetsService();
     const config = { spreadsheetId: process.env.LEADS_SHEET_ID || LEADS_SHEET_ID, sheetName: LEADS_TAB };
     await sheets.ensureSheetExists(config);
-    if ((await sheets.getNextRowNumber(config)) === 1) await sheets.appendRow(config, LEADS_HEADER);
-    await sheets.appendRow(config, row);
+    let headers = await sheets.getHeaderRow(config);
+    if (!headers.length) {
+      if ((await sheets.getNextRowNumber(config)) !== 1) throw new Error("Lead sheet header is missing");
+      await sheets.appendRow(config, LEADS_HEADER);
+      headers = LEADS_HEADER;
+    }
+    await sheets.appendRow(config, mapLeadSheetRow(headers, values));
   } catch (error) {
     console.error("Lead not saved to sheet:", error);
     return NextResponse.json(

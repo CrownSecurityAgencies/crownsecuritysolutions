@@ -42,6 +42,16 @@ class GoogleSheetsService {
     }
   }
 
+  /** Read the actual header row, preserving spacer columns. */
+  async getHeaderRow(config: SheetConfig): Promise<string[]> {
+    const escapedName = config.sheetName.replace(/'/g, "''");
+    const response = await this.sheets.spreadsheets.values.get({
+      spreadsheetId: config.spreadsheetId,
+      range: `'${escapedName}'!1:1`,
+    });
+    return (response.data.values?.[0] ?? []).map((cell) => String(cell));
+  }
+
   /**
    * Get the next row number for a sheet
    */
