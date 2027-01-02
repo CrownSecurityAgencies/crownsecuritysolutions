@@ -1,3 +1,6 @@
+import type { Metadata } from "next";
+import LocationLandingPage from "@/components/Sections/LocationLandingPage/LocationLandingPage";
+
 export const revalidate = 3600;
 
 const title = "Security Services in Kalyan | Crown Security Agencies";
@@ -151,8 +154,8 @@ const data = {
       "answer": "Meet the supervisor monthly to review timekeeping, incidents, logs, feedback and staffing levels."
     }
   ],
-  "formIntro": "Describe your premises, gates and doors, operating hours, valuable assets and any recent security concerns. Crown Security Agencies can help assess the required officer roles and shifts."
-  "localContext": "undefined A security company in Kalyan should be able to explain how it will manage the actual entrances, visitor flow, deliveries, patrols and shift handovers at your property. Ask for these duties in the site post orders and review them with the supervisor."
+  "formIntro": "Describe your premises, gates and doors, operating hours, valuable assets and any recent security concerns. Crown Security Agencies can help assess the required officer roles and shifts.",
+  "localContext": "A security company in Kalyan should be able to explain how it will manage the actual entrances, visitor flow, deliveries, patrols and shift handovers at your property. Ask for these duties in the site post orders and review them with the supervisor."
 } as const;
 
 export default function Page() { return <LocationLandingPage data={data} slug="security-services-in-kalyan" />; }
