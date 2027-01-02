@@ -121,6 +121,24 @@ export default function BlogPage() {
           </div>
         </article>
 
+        <article style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 340px), 1fr))", border: "1px solid #e5e7eb", borderRadius: 16, overflow: "hidden", background: "#fff", boxShadow: "0 12px 34px rgba(16,24,32,.07)", marginTop: 24 }}>
+          <Link href="/blog/logistics-security-sop-warehouse-transport-cargo-protection/" aria-label="Read the logistics security SOP guide" style={{ display: "block", position: "relative", minHeight: 280 }}>
+            <Image src="/images/home/services/Logistics Security.webp" alt="Logistics security operations for warehouse dispatch and cargo transport" fill sizes="(max-width: 800px) 100vw, 50vw" style={{ objectFit: "cover" }} />
+          </Link>
+          <div style={{ padding: "clamp(24px, 4vw, 42px)", alignSelf: "center" }}>
+            <p style={{ color: "#9a7412", fontWeight: 700, textTransform: "uppercase", letterSpacing: 1, fontSize: ".82rem", margin: "0 0 12px" }}>Logistics Security • Cargo Protection</p>
+            <h3 style={{ fontSize: "clamp(1.45rem, 3vw, 2rem)", lineHeight: 1.25, margin: "0 0 14px" }}>
+              <Link href="/blog/logistics-security-sop-warehouse-transport-cargo-protection/" style={{ color: "#17212b", textDecoration: "none" }}>
+                Logistics Security SOP: Best Practices for Warehouse, Transport and Cargo Protection
+              </Link>
+            </h3>
+            <p style={{ color: "#4b5563", lineHeight: 1.8, margin: "0 0 22px" }}>
+              Set clear shipment approvals, document checks, truck tracking, shortage response, shift handovers and monthly security KPIs.
+            </p>
+            <Link href="/blog/logistics-security-sop-warehouse-transport-cargo-protection/" style={{ display: "inline-block", background: "#c5a12e", color: "#111827", padding: "12px 20px", borderRadius: 6, fontWeight: 700, textDecoration: "none" }}>Read the full guide →</Link>
+          </div>
+        </article>
+
         <section style={{ marginTop: 56 }}>
           <h2 style={{ fontSize: "1.8rem", margin: "0 0 12px" }}>Explore security topics</h2>
           <p style={{ color: "#4b5563", lineHeight: 1.8, maxWidth: 760, margin: "0 0 24px" }}>
